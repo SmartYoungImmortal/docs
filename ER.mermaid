@@ -1,0 +1,129 @@
+erDiagram
+    USERS {
+        uuid userId pk
+        varchar email
+        varchar passwordHash
+        varchar fullName
+        varchar avatarURL
+
+        datetimetz createdAt
+        datetimetz modifiedAt
+    }
+
+    ADVISOR_PROFILES {
+        uuid advisorId pk
+        uuid userId fk
+        varchar bio
+        datetimetz createdAt
+        datetimetz modifiedAt
+    }
+
+    ADMIN_PROFILES {
+        uuid adminId pk
+        datetimetz createdAt
+        datetimetz modifiedAt
+    }
+
+    ADVISOR_SKILLS {
+        uuid advisorId fk
+        uuid skillId fk
+        datetimetz createdAt
+    }
+
+    SKILLS {
+        uuid skillId pk
+        varchar name
+        varchar description
+        datetimetz createdAt
+        datetimetz modifiedAt
+    }
+
+    SERVICES {
+        uuid serviceId pk
+        uuid advisorId fk
+        varchar name
+        varchar description
+        int pricePerAppointment
+        int durationMinutes
+        datetimetz createdAt
+        datetimetz modifiedAt
+    }
+
+    SERVICE_TIMESLOTS {
+        uuid timeslotId fk
+        uuid serviceId fk
+        datetimetz startTime
+        datetimetz createdAt
+        datetimetz modifiedAt
+    }
+
+    SERVICE_APPOINTMENTS {
+        uuid timeslotId fk
+        uuid invoiceId fk
+        uuid adviseeId fk
+        varchar videoCallUrl
+        datetimetz createdAt
+        datetimetz modifiedAt
+    }
+
+    SERVICE_INVOICES {
+        uuid invoiceId pk
+        int amount
+        uuid providerPaymentId
+        bool paidOut
+        datetimetz createdAt
+        datetimetz modifiedAt
+    }
+
+    CHAT_ROOMS {
+        uuid chatRoomId pk
+    }
+
+    CHAT_MEMBERS{
+        uuid chatRoomId fk
+        uuid memberId fk
+    }
+
+    CHAT_MESSAGES {
+        uuid messageId pk
+        uuid chatRoomId fk
+        varchar message
+        datetimetz createdAt
+    }
+
+    CHAT_FILES {
+        uuid messageId pk
+        uuid chatRoomId fk
+        varchar fileUrl
+        datetimetz expiryDate
+        datetimetz createdAt
+    }
+
+    NOTIFICATIONS {
+        uuid notificationId pk
+        uuid ownerId fk
+        varchar title
+        varchar content
+        datetimetz createdAt
+    }
+
+    USERS ||--o| ADVISOR_PROFILES : "is an"
+    USERS ||--o| ADMIN_PROFILES : "is an"
+
+    ADVISOR_PROFILES ||--o{ ADVISOR_SKILLS : "has"
+    SKILLS }o--o{ ADVISOR_SKILLS : "described by"
+
+    ADVISOR_PROFILES ||--o{ SERVICES : "provides"
+
+    SERVICE_TIMESLOTS }o--|| SERVICES : "available at"
+
+    SERVICE_APPOINTMENTS |o--|| SERVICE_TIMESLOTS : "booked at"
+    SERVICE_APPOINTMENTS |o--|| USERS : "booked by"
+    SERVICE_INVOICES ||--|| SERVICE_APPOINTMENTS : "paid with"
+
+    CHAT_MEMBERS }|--|| CHAT_ROOMS : "accessible by"
+    CHAT_MEMBERS }o--|| USERS : "joins"
+    CHAT_MESSAGES }o--|| CHAT_ROOMS : "sent in"
+    CHAT_FILES }o--|| CHAT_ROOMS : "sent in"
+
+    NOTIFICATIONS }o--|| USERS : "notify"
