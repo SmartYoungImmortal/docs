@@ -11,17 +11,17 @@ erDiagram
     }
 
     ADVISOR_PROFILES {
-        uuid advisorId pk
-        uuid userId fk
+        uuid userId fk,pk
+        %% enum: PENDING, APPROVED, REJECTED
+        enum verifiedStatus
         varchar bio
         datetimetz createdAt
         datetimetz modifiedAt
     }
 
     ADMIN_PROFILES {
-        uuid adminId pk
+        uuid userId fk,pk
         datetimetz createdAt
-        datetimetz modifiedAt
     }
 
     ADVISOR_SKILLS {
@@ -49,11 +49,41 @@ erDiagram
         datetimetz modifiedAt
     }
 
+    SERVICE_SCREENING_QUESTIONS {
+        uuid questionId pk
+        uuid serviceId fk
+        varchar question
+        datetimetz createdAt
+    }
+
+    SERVICE_SCREENING_ANSWERS {
+        uuid questionId fk
+        uuid answererId fk
+        varchar answer
+        datetimetz createdAt
+    }
+
+    SERVICE_IMAGES {
+        uuid serviceImageId pk
+        uuid serviceId fk
+        varchar imageURL
+        int carouselIndex
+        datetimetz createdAt
+    }
+
+    SERVICE_REVIEWS {
+        uuid appointmentId fk
+        int stars
+        varchar comment
+        datetimetz createdAt
+    }
+
     SERVICE_TIMESLOTS {
-        uuid timeslotId fk
+        uuid timeslotId pk
         uuid serviceId fk
         datetimetz startTime
         datetimetz createdAt
+        datetimetz modifiedAt
         datetimetz modifiedAt
     }
 
@@ -62,6 +92,8 @@ erDiagram
         uuid invoiceId fk
         uuid adviseeId fk
         varchar videoCallUrl
+        %% enum: BOOKED, CANCELLED, COMPLETED
+        enum state
         datetimetz createdAt
         datetimetz modifiedAt
     }
@@ -70,30 +102,37 @@ erDiagram
         uuid invoiceId pk
         int amount
         uuid providerPaymentId
-        bool paidOut
+        %% enum: PENDING, PAID, REFUNDED
+        enum status
         datetimetz createdAt
         datetimetz modifiedAt
     }
 
     CHAT_ROOMS {
         uuid chatRoomId pk
+        int offPlatformScore
+        bool isAnonymous
+        datetimetz createdAt
     }
 
     CHAT_MEMBERS{
         uuid chatRoomId fk
-        uuid memberId fk
+        uuid memberUserId fk
+        datetimetz createdAt
     }
 
     CHAT_MESSAGES {
         uuid messageId pk
         uuid chatRoomId fk
+        uuid senderUserId fk
         varchar message
         datetimetz createdAt
     }
 
     CHAT_FILES {
-        uuid messageId pk
+        uuid fileId pk
         uuid chatRoomId fk
+        uuid senderUserId fk
         varchar fileUrl
         datetimetz expiryDate
         datetimetz createdAt
@@ -104,6 +143,7 @@ erDiagram
         uuid ownerId fk
         varchar title
         varchar content
+        bool isRead
         datetimetz createdAt
     }
 
@@ -115,11 +155,16 @@ erDiagram
 
     ADVISOR_PROFILES ||--o{ SERVICES : "provides"
 
+    SERVICE_IMAGES |o--|| SERVICES : "provides carousel"
     SERVICE_TIMESLOTS }o--|| SERVICES : "available at"
+    SERVICE_SCREENING_QUESTIONS }o--|| SERVICES : "lists"
+    SERVICE_SCREENING_ANSWERS }o--|| SERVICE_SCREENING_QUESTIONS : "refers to"
+    SERVICE_SCREENING_ANSWERS }o--|| USERS : "answers"
 
     SERVICE_APPOINTMENTS |o--|| SERVICE_TIMESLOTS : "booked at"
     SERVICE_APPOINTMENTS |o--|| USERS : "booked by"
     SERVICE_INVOICES ||--|| SERVICE_APPOINTMENTS : "paid with"
+    SERVICE_REVIEWS |o--|| SERVICE_APPOINTMENTS : "reviewing"
 
     CHAT_MEMBERS }|--|| CHAT_ROOMS : "accessible by"
     CHAT_MEMBERS }o--|| USERS : "joins"
