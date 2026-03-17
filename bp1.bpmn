@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" id="Definitions_CF01" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.12.0">
+  <bpmn:collaboration id="Collaboration_CF01">
+    <bpmn:participant id="Participant_CF01" name="CF-01: User Registration &#38; Onboarding — Advisory Platform" processRef="Process_CF01" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_CF01" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_CF01">
+      <bpmn:lane id="Lane_System" name="System">
+        <bpmn:flowNodeRef>Task_VerifyIdentity</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Verified</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RejectNotify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Rejected</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ActivateAccount</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SendWelcome</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Success</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_User" name="User">
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SelectRole</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Role</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_FillFormAdvisee</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_FillFormAdvisor</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_UploadCredentials</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_MergeForm</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CompleteOnboarding</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_1" name="User wants to&#10;register on &#10;platform">
+      <bpmn:outgoing>Flow_Start_to_SelectRole</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_SelectRole" name="Select role&#10;(Advisee or Advisor)">
+      <bpmn:incoming>Flow_Start_to_SelectRole</bpmn:incoming>
+      <bpmn:outgoing>Flow_SelectRole_to_GW</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_Role" name="Which role?" isMarkerVisible="true">
+      <bpmn:incoming>Flow_SelectRole_to_GW</bpmn:incoming>
+      <bpmn:outgoing>Flow_GW_to_Advisee</bpmn:outgoing>
+      <bpmn:outgoing>Flow_GW_to_Advisor</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_FillFormAdvisee" name="Fill in Advisee&#10;registration form">
+      <bpmn:incoming>Flow_GW_to_Advisee</bpmn:incoming>
+      <bpmn:outgoing>Flow_Advisee_to_Merge</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_FillFormAdvisor" name="Fill in Advisor&#10;registration form">
+      <bpmn:incoming>Flow_GW_to_Advisor</bpmn:incoming>
+      <bpmn:outgoing>Flow_Advisor_to_Upload</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_UploadCredentials" name="Upload credentials&#10;&#38; certifications">
+      <bpmn:incoming>Flow_Advisor_to_Upload</bpmn:incoming>
+      <bpmn:outgoing>Flow_Upload_to_Verify</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_VerifyIdentity" name="Verify identity&#10;&#38; credentials">
+      <bpmn:incoming>Flow_Upload_to_Verify</bpmn:incoming>
+      <bpmn:outgoing>Flow_Verify_to_GW</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_Verified" name="Verification&#10;passed?" isMarkerVisible="true">
+      <bpmn:incoming>Flow_Verify_to_GW</bpmn:incoming>
+      <bpmn:outgoing>Flow_Verified_Yes</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Verified_No</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="Task_RejectNotify" name="Notify user:&#10;Verification failed">
+      <bpmn:incoming>Flow_Verified_No</bpmn:incoming>
+      <bpmn:outgoing>Flow_Reject_to_End</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="EndEvent_Rejected" name="Registration&#10;rejected">
+      <bpmn:incoming>Flow_Reject_to_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="Gateway_MergeForm" name="" isMarkerVisible="true">
+      <bpmn:incoming>Flow_Advisee_to_Merge</bpmn:incoming>
+      <bpmn:incoming>Flow_Verified_Yes</bpmn:incoming>
+      <bpmn:outgoing>Flow_Merge_to_Onboarding</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_CompleteOnboarding" name="Complete onboarding&#10;profile setup">
+      <bpmn:incoming>Flow_Merge_to_Onboarding</bpmn:incoming>
+      <bpmn:outgoing>Flow_Onboarding_to_Activate</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_ActivateAccount" name="Activate user&#10;account">
+      <bpmn:incoming>Flow_Onboarding_to_Activate</bpmn:incoming>
+      <bpmn:outgoing>Flow_Activate_to_Welcome</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="Task_SendWelcome" name="Send welcome&#10;notification">
+      <bpmn:incoming>Flow_Activate_to_Welcome</bpmn:incoming>
+      <bpmn:outgoing>Flow_Welcome_to_End</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="EndEvent_Success" name="Account activated&#10;successfully">
+      <bpmn:incoming>Flow_Welcome_to_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Start_to_SelectRole" sourceRef="StartEvent_1" targetRef="Task_SelectRole" />
+    <bpmn:sequenceFlow id="Flow_SelectRole_to_GW" sourceRef="Task_SelectRole" targetRef="Gateway_Role" />
+    <bpmn:sequenceFlow id="Flow_GW_to_Advisee" name="Advisee" sourceRef="Gateway_Role" targetRef="Task_FillFormAdvisee" />
+    <bpmn:sequenceFlow id="Flow_GW_to_Advisor" name="Advisor" sourceRef="Gateway_Role" targetRef="Task_FillFormAdvisor" />
+    <bpmn:sequenceFlow id="Flow_Advisee_to_Merge" sourceRef="Task_FillFormAdvisee" targetRef="Gateway_MergeForm" />
+    <bpmn:sequenceFlow id="Flow_Advisor_to_Upload" sourceRef="Task_FillFormAdvisor" targetRef="Task_UploadCredentials" />
+    <bpmn:sequenceFlow id="Flow_Upload_to_Verify" sourceRef="Task_UploadCredentials" targetRef="Task_VerifyIdentity" />
+    <bpmn:sequenceFlow id="Flow_Verify_to_GW" sourceRef="Task_VerifyIdentity" targetRef="Gateway_Verified" />
+    <bpmn:sequenceFlow id="Flow_Verified_Yes" name="Passed" sourceRef="Gateway_Verified" targetRef="Gateway_MergeForm" />
+    <bpmn:sequenceFlow id="Flow_Verified_No" name="Failed" sourceRef="Gateway_Verified" targetRef="Task_RejectNotify" />
+    <bpmn:sequenceFlow id="Flow_Reject_to_End" sourceRef="Task_RejectNotify" targetRef="EndEvent_Rejected" />
+    <bpmn:sequenceFlow id="Flow_Merge_to_Onboarding" sourceRef="Gateway_MergeForm" targetRef="Task_CompleteOnboarding" />
+    <bpmn:sequenceFlow id="Flow_Onboarding_to_Activate" sourceRef="Task_CompleteOnboarding" targetRef="Task_ActivateAccount" />
+    <bpmn:sequenceFlow id="Flow_Activate_to_Welcome" sourceRef="Task_ActivateAccount" targetRef="Task_SendWelcome" />
+    <bpmn:sequenceFlow id="Flow_Welcome_to_End" sourceRef="Task_SendWelcome" targetRef="EndEvent_Success" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_CF01">
+    <bpmndi:BPMNPlane id="BPMNPlane_CF01" bpmnElement="Collaboration_CF01">
+      <bpmndi:BPMNShape id="Participant_CF01_di" bpmnElement="Participant_CF01" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="2200" height="700" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_User_di" bpmnElement="Lane_User" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="2170" height="350" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_System_di" bpmnElement="Lane_System" isHorizontal="true">
+        <dc:Bounds x="190" y="430" width="2170" height="350" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Welcome_to_End_di" bpmnElement="Flow_Welcome_to_End">
+        <di:waypoint x="2090" y="600" />
+        <di:waypoint x="2162" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Activate_to_Welcome_di" bpmnElement="Flow_Activate_to_Welcome">
+        <di:waypoint x="1860" y="600" />
+        <di:waypoint x="1930" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Onboarding_to_Activate_di" bpmnElement="Flow_Onboarding_to_Activate">
+        <di:waypoint x="1630" y="250" />
+        <di:waypoint x="1660" y="250" />
+        <di:waypoint x="1665" y="255" />
+        <di:waypoint x="1665" y="595" />
+        <di:waypoint x="1670" y="600" />
+        <di:waypoint x="1700" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Merge_to_Onboarding_di" bpmnElement="Flow_Merge_to_Onboarding">
+        <di:waypoint x="1405" y="250" />
+        <di:waypoint x="1470" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Reject_to_End_di" bpmnElement="Flow_Reject_to_End">
+        <di:waypoint x="1330" y="720" />
+        <di:waypoint x="1402" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Verified_No_di" bpmnElement="Flow_Verified_No">
+        <di:waypoint x="1220" y="625" />
+        <di:waypoint x="1220" y="680" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1220" y="660" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Verified_Yes_di" bpmnElement="Flow_Verified_Yes">
+        <di:waypoint x="1220" y="575" />
+        <di:waypoint x="1220" y="255" />
+        <di:waypoint x="1225" y="250" />
+        <di:waypoint x="1355" y="250" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1225" y="230" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Verify_to_GW_di" bpmnElement="Flow_Verify_to_GW">
+        <di:waypoint x="1120" y="600" />
+        <di:waypoint x="1195" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Upload_to_Verify_di" bpmnElement="Flow_Upload_to_Verify">
+        <di:waypoint x="1040" y="370" />
+        <di:waypoint x="1040" y="560" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Advisor_to_Upload_di" bpmnElement="Flow_Advisor_to_Upload">
+        <di:waypoint x="890" y="330" />
+        <di:waypoint x="960" y="330" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Advisee_to_Merge_di" bpmnElement="Flow_Advisee_to_Merge">
+        <di:waypoint x="890" y="160" />
+        <di:waypoint x="1375" y="160" />
+        <di:waypoint x="1380" y="165" />
+        <di:waypoint x="1380" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_GW_to_Advisor_di" bpmnElement="Flow_GW_to_Advisor">
+        <di:waypoint x="620" y="275" />
+        <di:waypoint x="620" y="325" />
+        <di:waypoint x="625" y="330" />
+        <di:waypoint x="730" y="330" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="625" y="310" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_GW_to_Advisee_di" bpmnElement="Flow_GW_to_Advisee">
+        <di:waypoint x="620" y="225" />
+        <di:waypoint x="620" y="165" />
+        <di:waypoint x="625" y="160" />
+        <di:waypoint x="730" y="160" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="625" y="140" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SelectRole_to_GW_di" bpmnElement="Flow_SelectRole_to_GW">
+        <di:waypoint x="530" y="250" />
+        <di:waypoint x="595" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Start_to_SelectRole_di" bpmnElement="Flow_Start_to_SelectRole">
+        <di:waypoint x="308" y="250" />
+        <di:waypoint x="370" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="272" y="232" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="262" y="273" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_SelectRole_di" bpmnElement="Task_SelectRole">
+        <dc:Bounds x="370" y="210" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Role_di" bpmnElement="Gateway_Role" isMarkerVisible="true">
+        <dc:Bounds x="595" y="225" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="651" y="243" width="58" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_FillFormAdvisee_di" bpmnElement="Task_FillFormAdvisee">
+        <dc:Bounds x="730" y="120" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_FillFormAdvisor_di" bpmnElement="Task_FillFormAdvisor">
+        <dc:Bounds x="730" y="290" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_UploadCredentials_di" bpmnElement="Task_UploadCredentials">
+        <dc:Bounds x="960" y="290" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_VerifyIdentity_di" bpmnElement="Task_VerifyIdentity">
+        <dc:Bounds x="960" y="560" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Verified_di" bpmnElement="Gateway_Verified" isMarkerVisible="true">
+        <dc:Bounds x="1195" y="575" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1253" y="596" width="53" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_RejectNotify_di" bpmnElement="Task_RejectNotify">
+        <dc:Bounds x="1170" y="680" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Rejected_di" bpmnElement="EndEvent_Rejected">
+        <dc:Bounds x="1402" y="702" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1392" y="743" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_MergeForm_di" bpmnElement="Gateway_MergeForm" isMarkerVisible="true">
+        <dc:Bounds x="1355" y="225" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_CompleteOnboarding_di" bpmnElement="Task_CompleteOnboarding">
+        <dc:Bounds x="1470" y="210" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ActivateAccount_di" bpmnElement="Task_ActivateAccount">
+        <dc:Bounds x="1700" y="560" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_SendWelcome_di" bpmnElement="Task_SendWelcome">
+        <dc:Bounds x="1930" y="560" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Success_di" bpmnElement="EndEvent_Success">
+        <dc:Bounds x="2162" y="582" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2152" y="623" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

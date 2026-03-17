@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" id="Definitions_CF05" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.12.0">
+  <bpmn:collaboration id="Collaboration_CF05">
+    <bpmn:participant id="Participant_CF05" name="CF-05: Payment Processing — Advisory Platform" processRef="Process_CF05" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_CF05" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_CF05">
+      <bpmn:lane id="Lane_Advisor" name="Advisor">
+        <bpmn:flowNodeRef>Activity_10mvwv3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AdvisorReceivesPayout</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_0hqec60</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_OMISE" name="OMISE">
+        <bpmn:flowNodeRef>Task_ProcessPayment</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ProcessRefund</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ReleasePayment</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Refunded</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_System" name="System">
+        <bpmn:flowNodeRef>Gateway_PaymentSuccess</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_HoldEscrow</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_NotifyPaymentHeld</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_SessionDone</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_GenerateInvoice</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SendReceipt</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Complete</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_16vb4kk</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_0cne0zu</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Advisee" name="Advisee">
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SelectPlan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_EnterPayment</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ConfirmPayment</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_PaymentFailed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Failed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0hxnc0z</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_1w5kt0i</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_1" name="Advisee initiates&#10;payment">
+      <bpmn:outgoing>Flow_Start_to_Select</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_SelectPlan" name="Select payment plan&#10;(Subscription / Per &#10;Session)">
+      <bpmn:incoming>Flow_Start_to_Select</bpmn:incoming>
+      <bpmn:outgoing>Flow_Select_to_Enter</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_EnterPayment" name="Enter payment&#10;details">
+      <bpmn:incoming>Flow_Select_to_Enter</bpmn:incoming>
+      <bpmn:outgoing>Flow_Enter_to_Confirm</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_ConfirmPayment" name="Review &#38; confirm&#10;payment">
+      <bpmn:incoming>Flow_Enter_to_Confirm</bpmn:incoming>
+      <bpmn:outgoing>Flow_Confirm_to_Process</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_ProcessPayment" name="Process payment">
+      <bpmn:incoming>Flow_Confirm_to_Process</bpmn:incoming>
+      <bpmn:outgoing>Flow_Process_to_GW</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_PaymentSuccess" name="Payment&#10;successful?" isMarkerVisible="true">
+      <bpmn:incoming>Flow_Process_to_GW</bpmn:incoming>
+      <bpmn:outgoing>Flow_Payment_Yes</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Payment_No</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_HoldEscrow" name="Hold payment&#10;in escrow">
+      <bpmn:incoming>Flow_Payment_Yes</bpmn:incoming>
+      <bpmn:outgoing>Flow_Escrow_to_Notify</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="Task_NotifyPaymentHeld" name="Notify both parties:&#10;Payment held in escrow">
+      <bpmn:incoming>Flow_Escrow_to_Notify</bpmn:incoming>
+      <bpmn:outgoing>Flow_17ensta</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:exclusiveGateway id="Gateway_SessionDone" name="Session &#10;completed&#10;successfully?" isMarkerVisible="true">
+      <bpmn:incoming>Flow_0eb3ffu</bpmn:incoming>
+      <bpmn:outgoing>Flow_Session_Yes</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Session_No</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_GenerateInvoice" name="Generate invoice&#10;&#38; sync payment state">
+      <bpmn:incoming>Flow_AdvisorPayout_to_Invoice</bpmn:incoming>
+      <bpmn:outgoing>Flow_Invoice_to_Receipt</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="Task_SendReceipt" name="Send receipt to&#10;both parties">
+      <bpmn:incoming>Flow_Invoice_to_Receipt</bpmn:incoming>
+      <bpmn:outgoing>Flow_Receipt_to_End</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="EndEvent_Complete" name="Payment &#10;processing&#10;complete">
+      <bpmn:incoming>Flow_Receipt_to_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sendTask id="Task_PaymentFailed" name="Notify advisee:&#10;Payment failed">
+      <bpmn:incoming>Flow_Payment_No</bpmn:incoming>
+      <bpmn:outgoing>Flow_Failed_to_End</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="EndEvent_Failed" name="Payment failed">
+      <bpmn:incoming>Flow_Failed_to_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sendTask id="Activity_0hxnc0z" name="Receive payment held &#10;notification">
+      <bpmn:incoming>Flow_1sdk64e</bpmn:incoming>
+      <bpmn:outgoing>Flow_0ftgy16</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_10mvwv3" name="Receive payment held &#10;notification">
+      <bpmn:incoming>Flow_07z438e</bpmn:incoming>
+      <bpmn:outgoing>Flow_0ioryg1</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:serviceTask id="Task_ProcessRefund" name="Process refund&#10;to advisee">
+      <bpmn:incoming>Flow_Session_No</bpmn:incoming>
+      <bpmn:outgoing>Flow_Refund_to_End</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_ReleasePayment" name="Release payment&#10;to advisor">
+      <bpmn:incoming>Flow_Session_Yes</bpmn:incoming>
+      <bpmn:outgoing>Flow_Release_to_AdvisorPayout</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_Start_to_Select" sourceRef="StartEvent_1" targetRef="Task_SelectPlan" />
+    <bpmn:sequenceFlow id="Flow_Select_to_Enter" sourceRef="Task_SelectPlan" targetRef="Task_EnterPayment" />
+    <bpmn:sequenceFlow id="Flow_Enter_to_Confirm" sourceRef="Task_EnterPayment" targetRef="Task_ConfirmPayment" />
+    <bpmn:sequenceFlow id="Flow_Confirm_to_Process" sourceRef="Task_ConfirmPayment" targetRef="Task_ProcessPayment" />
+    <bpmn:sequenceFlow id="Flow_Process_to_GW" sourceRef="Task_ProcessPayment" targetRef="Gateway_PaymentSuccess" />
+    <bpmn:sequenceFlow id="Flow_Payment_Yes" name="Yes" sourceRef="Gateway_PaymentSuccess" targetRef="Task_HoldEscrow" />
+    <bpmn:sequenceFlow id="Flow_Payment_No" name="No" sourceRef="Gateway_PaymentSuccess" targetRef="Task_PaymentFailed" />
+    <bpmn:sequenceFlow id="Flow_Failed_to_End" sourceRef="Task_PaymentFailed" targetRef="EndEvent_Failed" />
+    <bpmn:sequenceFlow id="Flow_Escrow_to_Notify" sourceRef="Task_HoldEscrow" targetRef="Task_NotifyPaymentHeld" />
+    <bpmn:sequenceFlow id="Flow_Session_Yes" name="Yes" sourceRef="Gateway_SessionDone" targetRef="Task_ReleasePayment" />
+    <bpmn:sequenceFlow id="Flow_Session_No" name="No — Disputed / &#10;Cancelled" sourceRef="Gateway_SessionDone" targetRef="Task_ProcessRefund" />
+    <bpmn:sequenceFlow id="Flow_Refund_to_End" sourceRef="Task_ProcessRefund" targetRef="EndEvent_Refunded" />
+    <bpmn:sequenceFlow id="Flow_Release_to_AdvisorPayout" sourceRef="Task_ReleasePayment" targetRef="Task_AdvisorReceivesPayout" />
+    <bpmn:sequenceFlow id="Flow_AdvisorPayout_to_Invoice" sourceRef="Task_AdvisorReceivesPayout" targetRef="Task_GenerateInvoice" />
+    <bpmn:sequenceFlow id="Flow_Invoice_to_Receipt" sourceRef="Task_GenerateInvoice" targetRef="Task_SendReceipt" />
+    <bpmn:sequenceFlow id="Flow_Receipt_to_End" sourceRef="Task_SendReceipt" targetRef="EndEvent_Complete" />
+    <bpmn:sequenceFlow id="Flow_17ensta" sourceRef="Task_NotifyPaymentHeld" targetRef="Gateway_16vb4kk" />
+    <bpmn:sequenceFlow id="Flow_1sdk64e" sourceRef="Gateway_16vb4kk" targetRef="Activity_0hxnc0z" />
+    <bpmn:sequenceFlow id="Flow_07z438e" sourceRef="Gateway_16vb4kk" targetRef="Activity_10mvwv3" />
+    <bpmn:endEvent id="EndEvent_Refunded" name="Payment refunded">
+      <bpmn:incoming>Flow_Refund_to_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:parallelGateway id="Gateway_16vb4kk" name="">
+      <bpmn:incoming>Flow_17ensta</bpmn:incoming>
+      <bpmn:outgoing>Flow_1sdk64e</bpmn:outgoing>
+      <bpmn:outgoing>Flow_07z438e</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1hi23qy</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:sequenceFlow id="Flow_1hi23qy" sourceRef="Gateway_16vb4kk" targetRef="Event_0cne0zu" />
+    <bpmn:intermediateCatchEvent id="Event_0cne0zu" name="Wait for session completion">
+      <bpmn:incoming>Flow_1hi23qy</bpmn:incoming>
+      <bpmn:outgoing>Flow_0eb3ffu</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerEventDefinition_0szti5l" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="Flow_0eb3ffu" sourceRef="Event_0cne0zu" targetRef="Gateway_SessionDone" />
+    <bpmn:receiveTask id="Task_AdvisorReceivesPayout" name="Receive payout&#10;confirmation">
+      <bpmn:incoming>Flow_Release_to_AdvisorPayout</bpmn:incoming>
+      <bpmn:outgoing>Flow_AdvisorPayout_to_Invoice</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:sequenceFlow id="Flow_0ftgy16" sourceRef="Activity_0hxnc0z" targetRef="Event_1w5kt0i" />
+    <bpmn:endEvent id="Event_1w5kt0i" name="Advisee Informed">
+      <bpmn:incoming>Flow_0ftgy16</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0ioryg1" sourceRef="Activity_10mvwv3" targetRef="Event_0hqec60" />
+    <bpmn:endEvent id="Event_0hqec60" name="Advisor Informed">
+      <bpmn:incoming>Flow_0ioryg1</bpmn:incoming>
+    </bpmn:endEvent>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_CF05">
+    <bpmndi:BPMNPlane id="BPMNPlane_CF05" bpmnElement="Collaboration_CF05">
+      <bpmndi:BPMNShape id="Participant_CF05_di" bpmnElement="Participant_CF05" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="2750" height="1100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Advisee_di" bpmnElement="Lane_Advisee" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="2720" height="230" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_System_di" bpmnElement="Lane_System" isHorizontal="true">
+        <dc:Bounds x="190" y="310" width="2720" height="280" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_OMISE_di" bpmnElement="Lane_OMISE" isHorizontal="true">
+        <dc:Bounds x="190" y="590" width="2720" height="280" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Advisor_di" bpmnElement="Lane_Advisor" isHorizontal="true">
+        <dc:Bounds x="190" y="870" width="2720" height="310" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0ioryg1_di" bpmnElement="Flow_0ioryg1">
+        <di:waypoint x="1840" y="1025" />
+        <di:waypoint x="1992" y="1025" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ftgy16_di" bpmnElement="Flow_0ftgy16">
+        <di:waypoint x="1840" y="195" />
+        <di:waypoint x="2022" y="195" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0eb3ffu_di" bpmnElement="Flow_0eb3ffu">
+        <di:waypoint x="1748" y="450" />
+        <di:waypoint x="1775" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1hi23qy_di" bpmnElement="Flow_1hi23qy">
+        <di:waypoint x="1675" y="450" />
+        <di:waypoint x="1712" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_07z438e_di" bpmnElement="Flow_07z438e">
+        <di:waypoint x="1650" y="475" />
+        <di:waypoint x="1650" y="1020" />
+        <di:waypoint x="1655" y="1025" />
+        <di:waypoint x="1680" y="1025" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1sdk64e_di" bpmnElement="Flow_1sdk64e">
+        <di:waypoint x="1650" y="425" />
+        <di:waypoint x="1650" y="200" />
+        <di:waypoint x="1655" y="195" />
+        <di:waypoint x="1680" y="195" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_17ensta_di" bpmnElement="Flow_17ensta">
+        <di:waypoint x="1590" y="450" />
+        <di:waypoint x="1625" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Receipt_to_End_di" bpmnElement="Flow_Receipt_to_End">
+        <di:waypoint x="2710" y="450" />
+        <di:waypoint x="2750" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Invoice_to_Receipt_di" bpmnElement="Flow_Invoice_to_Receipt">
+        <di:waypoint x="2510" y="450" />
+        <di:waypoint x="2550" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_AdvisorPayout_to_Invoice_di" bpmnElement="Flow_AdvisorPayout_to_Invoice">
+        <di:waypoint x="2250" y="1020" />
+        <di:waypoint x="2300" y="1020" />
+        <di:waypoint x="2300" y="450" />
+        <di:waypoint x="2350" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Release_to_AdvisorPayout_di" bpmnElement="Flow_Release_to_AdvisorPayout">
+        <di:waypoint x="2080" y="800" />
+        <di:waypoint x="2110" y="800" />
+        <di:waypoint x="2115" y="805" />
+        <di:waypoint x="2115" y="1020" />
+        <di:waypoint x="2150" y="1020" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Refund_to_End_di" bpmnElement="Flow_Refund_to_End">
+        <di:waypoint x="2080" y="680" />
+        <di:waypoint x="2252" y="680" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Session_No_di" bpmnElement="Flow_Session_No">
+        <di:waypoint x="1825" y="450" />
+        <di:waypoint x="1885" y="450" />
+        <di:waypoint x="1890" y="455" />
+        <di:waypoint x="1890" y="675" />
+        <di:waypoint x="1895" y="680" />
+        <di:waypoint x="1920" y="680" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1899" y="606" width="82" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Session_Yes_di" bpmnElement="Flow_Session_Yes">
+        <di:waypoint x="1800" y="475" />
+        <di:waypoint x="1800" y="795" />
+        <di:waypoint x="1805" y="800" />
+        <di:waypoint x="1920" y="800" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1805" y="780" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Escrow_to_Notify_di" bpmnElement="Flow_Escrow_to_Notify">
+        <di:waypoint x="1360" y="450" />
+        <di:waypoint x="1430" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Failed_to_End_di" bpmnElement="Flow_Failed_to_End">
+        <di:waypoint x="1280" y="195" />
+        <di:waypoint x="1342" y="195" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Payment_No_di" bpmnElement="Flow_Payment_No">
+        <di:waypoint x="1090" y="425" />
+        <di:waypoint x="1090" y="200" />
+        <di:waypoint x="1095" y="195" />
+        <di:waypoint x="1120" y="195" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1082" y="175" width="15" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Payment_Yes_di" bpmnElement="Flow_Payment_Yes">
+        <di:waypoint x="1115" y="450" />
+        <di:waypoint x="1200" y="450" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1200" y="430" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Process_to_GW_di" bpmnElement="Flow_Process_to_GW">
+        <di:waypoint x="990" y="730" />
+        <di:waypoint x="1025" y="730" />
+        <di:waypoint x="1030" y="725" />
+        <di:waypoint x="1030" y="455" />
+        <di:waypoint x="1035" y="450" />
+        <di:waypoint x="1065" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Confirm_to_Process_di" bpmnElement="Flow_Confirm_to_Process">
+        <di:waypoint x="910" y="235" />
+        <di:waypoint x="910" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Enter_to_Confirm_di" bpmnElement="Flow_Enter_to_Confirm">
+        <di:waypoint x="760" y="195" />
+        <di:waypoint x="830" y="195" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Select_to_Enter_di" bpmnElement="Flow_Select_to_Enter">
+        <di:waypoint x="530" y="195" />
+        <di:waypoint x="600" y="195" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Start_to_Select_di" bpmnElement="Flow_Start_to_Select">
+        <di:waypoint x="308" y="195" />
+        <di:waypoint x="370" y="195" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="272" y="177" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="262" y="218" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_SelectPlan_di" bpmnElement="Task_SelectPlan">
+        <dc:Bounds x="370" y="155" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_EnterPayment_di" bpmnElement="Task_EnterPayment">
+        <dc:Bounds x="600" y="155" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ConfirmPayment_di" bpmnElement="Task_ConfirmPayment">
+        <dc:Bounds x="830" y="155" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ProcessPayment_di" bpmnElement="Task_ProcessPayment">
+        <dc:Bounds x="830" y="690" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_PaymentSuccess_di" bpmnElement="Gateway_PaymentSuccess" isMarkerVisible="true">
+        <dc:Bounds x="1065" y="425" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1055" y="480" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_HoldEscrow_di" bpmnElement="Task_HoldEscrow">
+        <dc:Bounds x="1200" y="410" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_NotifyPaymentHeld_di" bpmnElement="Task_NotifyPaymentHeld">
+        <dc:Bounds x="1430" y="410" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_SessionDone_di" bpmnElement="Gateway_SessionDone" isMarkerVisible="true">
+        <dc:Bounds x="1775" y="425" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1772" y="380" width="66" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_GenerateInvoice_di" bpmnElement="Task_GenerateInvoice">
+        <dc:Bounds x="2350" y="410" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_SendReceipt_di" bpmnElement="Task_SendReceipt">
+        <dc:Bounds x="2550" y="410" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Complete_di" bpmnElement="EndEvent_Complete">
+        <dc:Bounds x="2750" y="432" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2740" y="473" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_PaymentFailed_di" bpmnElement="Task_PaymentFailed">
+        <dc:Bounds x="1120" y="155" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Failed_di" bpmnElement="EndEvent_Failed">
+        <dc:Bounds x="1342" y="177" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1332" y="218" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0hxnc0z_di" bpmnElement="Activity_0hxnc0z">
+        <dc:Bounds x="1680" y="155" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_10mvwv3_di" bpmnElement="Activity_10mvwv3">
+        <dc:Bounds x="1680" y="985" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ProcessRefund_di" bpmnElement="Task_ProcessRefund">
+        <dc:Bounds x="1920" y="640" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ReleasePayment_di" bpmnElement="Task_ReleasePayment">
+        <dc:Bounds x="1920" y="760" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Refunded_di" bpmnElement="EndEvent_Refunded">
+        <dc:Bounds x="2252" y="662" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2237" y="703" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1b9u7aj_di" bpmnElement="Gateway_16vb4kk">
+        <dc:Bounds x="1625" y="425" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1db7qu3_di" bpmnElement="Event_0cne0zu">
+        <dc:Bounds x="1712" y="432" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1692" y="475" width="77" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0yj2jyk_di" bpmnElement="Task_AdvisorReceivesPayout">
+        <dc:Bounds x="2150" y="980" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1w5kt0i_di" bpmnElement="Event_1w5kt0i">
+        <dc:Bounds x="2022" y="177" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1998" y="220" width="85" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0hqec60_di" bpmnElement="Event_0hqec60">
+        <dc:Bounds x="1992" y="1007" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1969" y="1050" width="83" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
