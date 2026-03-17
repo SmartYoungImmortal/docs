@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" id="Definitions_CF03" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.12.0">
+  <bpmn:collaboration id="Collaboration_CF03">
+    <bpmn:participant id="Participant_CF03" name="CF-03: Screening / Trial Consultation — Advisory Platform" processRef="Process_CF03" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_CF03" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_CF03">
+      <bpmn:lane id="Lane_System" name="System">
+        <bpmn:flowNodeRef>Task_SendQuestions</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_NotifyAdvisor</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_DeclineNotify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_StartTrialChat</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_EndTrial</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ProceedBooking</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Proceed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Declined</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_InitiateTrial</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Advisee" name="Advisee">
+        <bpmn:flowNodeRef>Task_AnswerQuestions</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_AdviseeDecide</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_SearchAnother</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Advisor" name="Advisor">
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SetQuestions</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ReviewAnswers</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_AdvisorAccept</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_1" name="Advisor receives&#10;new advisee &#10;interest">
+      <bpmn:outgoing>Flow_Start_to_Set</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_SetQuestions" name="Set pre-screening&#10;questions">
+      <bpmn:incoming>Flow_Start_to_Set</bpmn:incoming>
+      <bpmn:outgoing>Flow_Set_to_Send</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="Task_SendQuestions" name="Send screening questions&#10;to advisee">
+      <bpmn:incoming>Flow_Set_to_Send</bpmn:incoming>
+      <bpmn:outgoing>Flow_Send_to_Answer</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:userTask id="Task_AnswerQuestions" name="Answer screening&#10;questions">
+      <bpmn:incoming>Flow_Send_to_Answer</bpmn:incoming>
+      <bpmn:outgoing>Flow_Answer_to_Notify</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="Task_NotifyAdvisor" name="Notify advisor:&#10;Answers received">
+      <bpmn:incoming>Flow_Answer_to_Notify</bpmn:incoming>
+      <bpmn:outgoing>Flow_Notify_to_Review</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:userTask id="Task_ReviewAnswers" name="Review advisee&#10;answers">
+      <bpmn:incoming>Flow_Notify_to_Review</bpmn:incoming>
+      <bpmn:outgoing>Flow_Review_to_GW</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_AdvisorAccept" name="Accept for&#10;trial session?" isMarkerVisible="true">
+      <bpmn:incoming>Flow_Review_to_GW</bpmn:incoming>
+      <bpmn:outgoing>Flow_Accept_Yes</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Accept_No</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="Task_DeclineNotify" name="Notify advisee:&#10;Request declined">
+      <bpmn:incoming>Flow_Accept_No</bpmn:incoming>
+      <bpmn:outgoing>Flow_Decline_to_End</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:serviceTask id="Task_StartTrialChat" name="Start trial chat&#10;(time-limited session)">
+      <bpmn:incoming>Flow_Initiate_to_Chat</bpmn:incoming>
+      <bpmn:outgoing>Flow_Chat_to_End</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_EndTrial" name="End trial session&#10;&#38; collect feedback">
+      <bpmn:incoming>Flow_Chat_to_End</bpmn:incoming>
+      <bpmn:outgoing>Flow_EndTrial_to_Decide</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_AdviseeDecide" name="Proceed to&#10;booking?" isMarkerVisible="true">
+      <bpmn:incoming>Flow_EndTrial_to_Decide</bpmn:incoming>
+      <bpmn:outgoing>Flow_Decide_Yes</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Decide_No</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="EndEvent_SearchAnother" name="Search for&#10;another advisor">
+      <bpmn:incoming>Flow_Decide_No</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Task_ProceedBooking" name="Proceed to&#10;appointment booking">
+      <bpmn:incoming>Flow_Decide_Yes</bpmn:incoming>
+      <bpmn:outgoing>Flow_Proceed_to_End</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_Proceed" name="Ready to book&#10;appointment">
+      <bpmn:incoming>Flow_Proceed_to_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Start_to_Set" sourceRef="StartEvent_1" targetRef="Task_SetQuestions" />
+    <bpmn:sequenceFlow id="Flow_Set_to_Send" sourceRef="Task_SetQuestions" targetRef="Task_SendQuestions" />
+    <bpmn:sequenceFlow id="Flow_Send_to_Answer" sourceRef="Task_SendQuestions" targetRef="Task_AnswerQuestions" />
+    <bpmn:sequenceFlow id="Flow_Answer_to_Notify" sourceRef="Task_AnswerQuestions" targetRef="Task_NotifyAdvisor" />
+    <bpmn:sequenceFlow id="Flow_Notify_to_Review" sourceRef="Task_NotifyAdvisor" targetRef="Task_ReviewAnswers" />
+    <bpmn:sequenceFlow id="Flow_Review_to_GW" sourceRef="Task_ReviewAnswers" targetRef="Gateway_AdvisorAccept" />
+    <bpmn:sequenceFlow id="Flow_Accept_Yes" name="Yes" sourceRef="Gateway_AdvisorAccept" targetRef="Task_InitiateTrial" />
+    <bpmn:sequenceFlow id="Flow_Accept_No" name="No" sourceRef="Gateway_AdvisorAccept" targetRef="Task_DeclineNotify" />
+    <bpmn:sequenceFlow id="Flow_Decline_to_End" sourceRef="Task_DeclineNotify" targetRef="EndEvent_Declined" />
+    <bpmn:sequenceFlow id="Flow_Initiate_to_Chat" sourceRef="Task_InitiateTrial" targetRef="Task_StartTrialChat" />
+    <bpmn:sequenceFlow id="Flow_Chat_to_End" sourceRef="Task_StartTrialChat" targetRef="Task_EndTrial" />
+    <bpmn:sequenceFlow id="Flow_EndTrial_to_Decide" sourceRef="Task_EndTrial" targetRef="Gateway_AdviseeDecide" />
+    <bpmn:sequenceFlow id="Flow_Decide_Yes" name="Yes — Proceed" sourceRef="Gateway_AdviseeDecide" targetRef="Task_ProceedBooking" />
+    <bpmn:sequenceFlow id="Flow_Decide_No" name="No — Search &#10;another" sourceRef="Gateway_AdviseeDecide" targetRef="EndEvent_SearchAnother" />
+    <bpmn:sequenceFlow id="Flow_Proceed_to_End" sourceRef="Task_ProceedBooking" targetRef="EndEvent_Proceed" />
+    <bpmn:endEvent id="EndEvent_Declined" name="Screening&#10;declined">
+      <bpmn:incoming>Flow_Decline_to_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Task_InitiateTrial" name="Initiate trial&#10;chat session">
+      <bpmn:incoming>Flow_Accept_Yes</bpmn:incoming>
+      <bpmn:outgoing>Flow_Initiate_to_Chat</bpmn:outgoing>
+    </bpmn:serviceTask>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_CF03">
+    <bpmndi:BPMNPlane id="BPMNPlane_CF03" bpmnElement="Collaboration_CF03">
+      <bpmndi:BPMNShape id="Participant_CF03_di" bpmnElement="Participant_CF03" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="2400" height="900" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Advisor_di" bpmnElement="Lane_Advisor" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="2370" height="300" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Advisee_di" bpmnElement="Lane_Advisee" isHorizontal="true">
+        <dc:Bounds x="190" y="380" width="2370" height="300" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_System_di" bpmnElement="Lane_System" isHorizontal="true">
+        <dc:Bounds x="190" y="680" width="2370" height="300" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Proceed_to_End_di" bpmnElement="Flow_Proceed_to_End">
+        <di:waypoint x="2250" y="830" />
+        <di:waypoint x="2322" y="830" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Decide_No_di" bpmnElement="Flow_Decide_No">
+        <di:waypoint x="1970" y="505" />
+        <di:waypoint x="1970" y="455" />
+        <di:waypoint x="1975" y="450" />
+        <di:waypoint x="2102" y="450" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2006" y="416" width="67" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Decide_Yes_di" bpmnElement="Flow_Decide_Yes">
+        <di:waypoint x="1970" y="555" />
+        <di:waypoint x="1970" y="825" />
+        <di:waypoint x="1975" y="830" />
+        <di:waypoint x="2090" y="830" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1992" y="723" width="76" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_EndTrial_to_Decide_di" bpmnElement="Flow_EndTrial_to_Decide">
+        <di:waypoint x="1870" y="830" />
+        <di:waypoint x="1965" y="830" />
+        <di:waypoint x="1970" y="825" />
+        <di:waypoint x="1970" y="555" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Chat_to_End_di" bpmnElement="Flow_Chat_to_End">
+        <di:waypoint x="1640" y="830" />
+        <di:waypoint x="1710" y="830" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Initiate_to_Chat_di" bpmnElement="Flow_Initiate_to_Chat">
+        <di:waypoint x="1450" y="825" />
+        <di:waypoint x="1465" y="825" />
+        <di:waypoint x="1465" y="830" />
+        <di:waypoint x="1480" y="830" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Decline_to_End_di" bpmnElement="Flow_Decline_to_End">
+        <di:waypoint x="1200" y="830" />
+        <di:waypoint x="1241" y="830" />
+        <di:waypoint x="1241" y="960" />
+        <di:waypoint x="1392" y="960" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Accept_No_di" bpmnElement="Flow_Accept_No">
+        <di:waypoint x="1090" y="255" />
+        <di:waypoint x="1090" y="790" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1090" y="770" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Accept_Yes_di" bpmnElement="Flow_Accept_Yes">
+        <di:waypoint x="1090" y="255" />
+        <di:waypoint x="1090" y="305" />
+        <di:waypoint x="1095" y="310" />
+        <di:waypoint x="1325" y="310" />
+        <di:waypoint x="1370" y="315" />
+        <di:waypoint x="1370" y="785" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1381" y="290" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Review_to_GW_di" bpmnElement="Flow_Review_to_GW">
+        <di:waypoint x="990" y="230" />
+        <di:waypoint x="1065" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Notify_to_Review_di" bpmnElement="Flow_Notify_to_Review">
+        <di:waypoint x="910" y="790" />
+        <di:waypoint x="910" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Answer_to_Notify_di" bpmnElement="Flow_Answer_to_Notify">
+        <di:waypoint x="760" y="530" />
+        <di:waypoint x="790" y="530" />
+        <di:waypoint x="795" y="535" />
+        <di:waypoint x="795" y="825" />
+        <di:waypoint x="800" y="830" />
+        <di:waypoint x="830" y="830" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Send_to_Answer_di" bpmnElement="Flow_Send_to_Answer">
+        <di:waypoint x="530" y="830" />
+        <di:waypoint x="560" y="830" />
+        <di:waypoint x="565" y="825" />
+        <di:waypoint x="565" y="535" />
+        <di:waypoint x="570" y="530" />
+        <di:waypoint x="600" y="530" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Set_to_Send_di" bpmnElement="Flow_Set_to_Send">
+        <di:waypoint x="450" y="270" />
+        <di:waypoint x="450" y="790" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Start_to_Set_di" bpmnElement="Flow_Start_to_Set">
+        <di:waypoint x="308" y="230" />
+        <di:waypoint x="370" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="272" y="212" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="262" y="253" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_SetQuestions_di" bpmnElement="Task_SetQuestions">
+        <dc:Bounds x="370" y="190" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_SendQuestions_di" bpmnElement="Task_SendQuestions">
+        <dc:Bounds x="370" y="790" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AnswerQuestions_di" bpmnElement="Task_AnswerQuestions">
+        <dc:Bounds x="600" y="490" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_NotifyAdvisor_di" bpmnElement="Task_NotifyAdvisor">
+        <dc:Bounds x="830" y="790" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ReviewAnswers_di" bpmnElement="Task_ReviewAnswers">
+        <dc:Bounds x="830" y="190" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_AdvisorAccept_di" bpmnElement="Gateway_AdvisorAccept" isMarkerVisible="true">
+        <dc:Bounds x="1065" y="205" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1063" y="166" width="64" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_DeclineNotify_di" bpmnElement="Task_DeclineNotify">
+        <dc:Bounds x="1040" y="790" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_StartTrialChat_di" bpmnElement="Task_StartTrialChat">
+        <dc:Bounds x="1480" y="790" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_EndTrial_di" bpmnElement="Task_EndTrial">
+        <dc:Bounds x="1710" y="790" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_AdviseeDecide_di" bpmnElement="Gateway_AdviseeDecide" isMarkerVisible="true">
+        <dc:Bounds x="1945" y="505" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2003" y="516" width="54" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_SearchAnother_di" bpmnElement="EndEvent_SearchAnother">
+        <dc:Bounds x="2102" y="432" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2092" y="473" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ProceedBooking_di" bpmnElement="Task_ProceedBooking">
+        <dc:Bounds x="2090" y="790" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Proceed_di" bpmnElement="EndEvent_Proceed">
+        <dc:Bounds x="2322" y="812" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2312" y="853" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Declined_di" bpmnElement="EndEvent_Declined">
+        <dc:Bounds x="1392" y="942" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1305" y="926" width="50" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_InitiateTrial_di" bpmnElement="Task_InitiateTrial">
+        <dc:Bounds x="1290" y="785" width="160" height="80" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

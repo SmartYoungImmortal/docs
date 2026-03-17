@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" id="Definitions_CF07" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.12.0">
+  <bpmn:collaboration id="Collaboration_CF07">
+    <bpmn:participant id="Participant_CF07" name="CF-07: Notification System — Advisory Platform" processRef="Process_CF07" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_CF07" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_CF07">
+      <bpmn:lane id="Lane_User" name="User (Advisor / Advisee)">
+        <bpmn:flowNodeRef>Task_ReceiveNotification</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ViewHistory</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Sent</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_System" name="System">
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_EventType</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_BookingConfirm</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SessionReminder</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_PaymentStatus</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_NewMessage</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_PlatformAlert</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_MergeEvent</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_GenerateNotification</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_DetermineChannel</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SendPush</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SendEmail</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SendInApp</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SyncDevices</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_StoreHistory</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Channel</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_MergeChannel</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_1" name="Platform event&#10;triggered">
+      <bpmn:outgoing>Flow_Start_to_GW</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="Gateway_EventType" name="Event type?" isMarkerVisible="true">
+      <bpmn:incoming>Flow_Start_to_GW</bpmn:incoming>
+      <bpmn:outgoing>Flow_GW_Booking</bpmn:outgoing>
+      <bpmn:outgoing>Flow_GW_Reminder</bpmn:outgoing>
+      <bpmn:outgoing>Flow_GW_Payment</bpmn:outgoing>
+      <bpmn:outgoing>Flow_GW_Message</bpmn:outgoing>
+      <bpmn:outgoing>Flow_GW_Alert</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_BookingConfirm" name="Booking&#10;confirmation">
+      <bpmn:incoming>Flow_GW_Booking</bpmn:incoming>
+      <bpmn:outgoing>Flow_Booking_to_Merge</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_SessionReminder" name="Session&#10;reminder">
+      <bpmn:incoming>Flow_GW_Reminder</bpmn:incoming>
+      <bpmn:outgoing>Flow_Reminder_to_Merge</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_PaymentStatus" name="Payment status&#10;update">
+      <bpmn:incoming>Flow_GW_Payment</bpmn:incoming>
+      <bpmn:outgoing>Flow_Payment_to_Merge</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_NewMessage" name="New message&#10;received">
+      <bpmn:incoming>Flow_GW_Message</bpmn:incoming>
+      <bpmn:outgoing>Flow_Message_to_Merge</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_PlatformAlert" name="Platform&#10;alert">
+      <bpmn:incoming>Flow_GW_Alert</bpmn:incoming>
+      <bpmn:outgoing>Flow_Alert_to_Merge</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_MergeEvent" name="" isMarkerVisible="true">
+      <bpmn:incoming>Flow_Booking_to_Merge</bpmn:incoming>
+      <bpmn:incoming>Flow_Reminder_to_Merge</bpmn:incoming>
+      <bpmn:incoming>Flow_Payment_to_Merge</bpmn:incoming>
+      <bpmn:incoming>Flow_Message_to_Merge</bpmn:incoming>
+      <bpmn:incoming>Flow_Alert_to_Merge</bpmn:incoming>
+      <bpmn:outgoing>Flow_Merge_to_Generate</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_GenerateNotification" name="Generate notification&#10;content &#38; metadata">
+      <bpmn:incoming>Flow_Merge_to_Generate</bpmn:incoming>
+      <bpmn:outgoing>Flow_Generate_to_Channel</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_DetermineChannel" name="Determine delivery&#10;channels">
+      <bpmn:incoming>Flow_Generate_to_Channel</bpmn:incoming>
+      <bpmn:outgoing>Flow_Channel_to_GW</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="Task_SendPush" name="Send push&#10;notification">
+      <bpmn:incoming>Flow_GW_Push</bpmn:incoming>
+      <bpmn:outgoing>Flow_Push_to_Merge</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Task_SendEmail" name="Send email&#10;notification">
+      <bpmn:incoming>Flow_GW_Email</bpmn:incoming>
+      <bpmn:outgoing>Flow_Email_to_Merge</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Task_SendInApp" name="Send in-app&#10;notification">
+      <bpmn:incoming>Flow_GW_InApp</bpmn:incoming>
+      <bpmn:outgoing>Flow_InApp_to_Merge</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:serviceTask id="Task_SyncDevices" name="Sync notification&#10;across devices">
+      <bpmn:incoming>Flow_MergeChannel_to_Sync</bpmn:incoming>
+      <bpmn:outgoing>Flow_Sync_to_Receive</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_ReceiveNotification" name="User receives&#10;notification">
+      <bpmn:incoming>Flow_Sync_to_Receive</bpmn:incoming>
+      <bpmn:outgoing>Flow_Receive_to_Store</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_StoreHistory" name="Store in notification&#10;history">
+      <bpmn:incoming>Flow_Receive_to_Store</bpmn:incoming>
+      <bpmn:outgoing>Flow_Store_to_View</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_ViewHistory" name="View notification&#10;history (optional)">
+      <bpmn:incoming>Flow_Store_to_View</bpmn:incoming>
+      <bpmn:outgoing>Flow_View_to_End</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="EndEvent_Sent" name="Notification&#10;delivered">
+      <bpmn:incoming>Flow_View_to_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Start_to_GW" sourceRef="StartEvent_1" targetRef="Gateway_EventType" />
+    <bpmn:sequenceFlow id="Flow_GW_Booking" name="Booking" sourceRef="Gateway_EventType" targetRef="Task_BookingConfirm" />
+    <bpmn:sequenceFlow id="Flow_GW_Reminder" name="Reminder" sourceRef="Gateway_EventType" targetRef="Task_SessionReminder" />
+    <bpmn:sequenceFlow id="Flow_GW_Payment" name="Payment" sourceRef="Gateway_EventType" targetRef="Task_PaymentStatus" />
+    <bpmn:sequenceFlow id="Flow_GW_Message" name="Message" sourceRef="Gateway_EventType" targetRef="Task_NewMessage" />
+    <bpmn:sequenceFlow id="Flow_GW_Alert" name="Alert" sourceRef="Gateway_EventType" targetRef="Task_PlatformAlert" />
+    <bpmn:sequenceFlow id="Flow_Booking_to_Merge" sourceRef="Task_BookingConfirm" targetRef="Gateway_MergeEvent" />
+    <bpmn:sequenceFlow id="Flow_Reminder_to_Merge" sourceRef="Task_SessionReminder" targetRef="Gateway_MergeEvent" />
+    <bpmn:sequenceFlow id="Flow_Payment_to_Merge" sourceRef="Task_PaymentStatus" targetRef="Gateway_MergeEvent" />
+    <bpmn:sequenceFlow id="Flow_Message_to_Merge" sourceRef="Task_NewMessage" targetRef="Gateway_MergeEvent" />
+    <bpmn:sequenceFlow id="Flow_Alert_to_Merge" sourceRef="Task_PlatformAlert" targetRef="Gateway_MergeEvent" />
+    <bpmn:sequenceFlow id="Flow_Merge_to_Generate" sourceRef="Gateway_MergeEvent" targetRef="Task_GenerateNotification" />
+    <bpmn:sequenceFlow id="Flow_Generate_to_Channel" sourceRef="Task_GenerateNotification" targetRef="Task_DetermineChannel" />
+    <bpmn:sequenceFlow id="Flow_Channel_to_GW" sourceRef="Task_DetermineChannel" targetRef="Gateway_Channel" />
+    <bpmn:sequenceFlow id="Flow_GW_Push" sourceRef="Gateway_Channel" targetRef="Task_SendPush" />
+    <bpmn:sequenceFlow id="Flow_GW_Email" sourceRef="Gateway_Channel" targetRef="Task_SendEmail" />
+    <bpmn:sequenceFlow id="Flow_GW_InApp" sourceRef="Gateway_Channel" targetRef="Task_SendInApp" />
+    <bpmn:sequenceFlow id="Flow_Push_to_Merge" sourceRef="Task_SendPush" targetRef="Gateway_MergeChannel" />
+    <bpmn:sequenceFlow id="Flow_Email_to_Merge" sourceRef="Task_SendEmail" targetRef="Gateway_MergeChannel" />
+    <bpmn:sequenceFlow id="Flow_InApp_to_Merge" sourceRef="Task_SendInApp" targetRef="Gateway_MergeChannel" />
+    <bpmn:sequenceFlow id="Flow_MergeChannel_to_Sync" sourceRef="Gateway_MergeChannel" targetRef="Task_SyncDevices" />
+    <bpmn:sequenceFlow id="Flow_Sync_to_Receive" sourceRef="Task_SyncDevices" targetRef="Task_ReceiveNotification" />
+    <bpmn:sequenceFlow id="Flow_Receive_to_Store" sourceRef="Task_ReceiveNotification" targetRef="Task_StoreHistory" />
+    <bpmn:sequenceFlow id="Flow_Store_to_View" sourceRef="Task_StoreHistory" targetRef="Task_ViewHistory" />
+    <bpmn:sequenceFlow id="Flow_View_to_End" sourceRef="Task_ViewHistory" targetRef="EndEvent_Sent" />
+    <bpmn:parallelGateway id="Gateway_Channel">
+      <bpmn:incoming>Flow_Channel_to_GW</bpmn:incoming>
+      <bpmn:outgoing>Flow_GW_Push</bpmn:outgoing>
+      <bpmn:outgoing>Flow_GW_Email</bpmn:outgoing>
+      <bpmn:outgoing>Flow_GW_InApp</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:parallelGateway id="Gateway_MergeChannel" name="">
+      <bpmn:incoming>Flow_Push_to_Merge</bpmn:incoming>
+      <bpmn:incoming>Flow_Email_to_Merge</bpmn:incoming>
+      <bpmn:incoming>Flow_InApp_to_Merge</bpmn:incoming>
+      <bpmn:outgoing>Flow_MergeChannel_to_Sync</bpmn:outgoing>
+    </bpmn:parallelGateway>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_CF07">
+    <bpmndi:BPMNPlane id="BPMNPlane_CF07" bpmnElement="Collaboration_CF07">
+      <bpmndi:BPMNShape id="Participant_CF07_di" bpmnElement="Participant_CF07" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="2900" height="800" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_System_di" bpmnElement="Lane_System" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="2870" height="500" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_User_di" bpmnElement="Lane_User" isHorizontal="true">
+        <dc:Bounds x="190" y="580" width="2870" height="300" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_View_to_End_di" bpmnElement="Flow_View_to_End">
+        <di:waypoint x="2660" y="730" />
+        <di:waypoint x="2742" y="730" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Store_to_View_di" bpmnElement="Flow_Store_to_View">
+        <di:waypoint x="2430" y="310" />
+        <di:waypoint x="2460" y="310" />
+        <di:waypoint x="2465" y="315" />
+        <di:waypoint x="2465" y="725" />
+        <di:waypoint x="2470" y="730" />
+        <di:waypoint x="2500" y="730" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Receive_to_Store_di" bpmnElement="Flow_Receive_to_Store">
+        <di:waypoint x="2200" y="730" />
+        <di:waypoint x="2230" y="730" />
+        <di:waypoint x="2235" y="725" />
+        <di:waypoint x="2235" y="315" />
+        <di:waypoint x="2240" y="310" />
+        <di:waypoint x="2270" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Sync_to_Receive_di" bpmnElement="Flow_Sync_to_Receive">
+        <di:waypoint x="1970" y="310" />
+        <di:waypoint x="2000" y="310" />
+        <di:waypoint x="2005" y="315" />
+        <di:waypoint x="2005" y="725" />
+        <di:waypoint x="2010" y="730" />
+        <di:waypoint x="2040" y="730" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_MergeChannel_to_Sync_di" bpmnElement="Flow_MergeChannel_to_Sync">
+        <di:waypoint x="1735" y="310" />
+        <di:waypoint x="1810" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_InApp_to_Merge_di" bpmnElement="Flow_InApp_to_Merge">
+        <di:waypoint x="1610" y="420" />
+        <di:waypoint x="1705" y="420" />
+        <di:waypoint x="1710" y="415" />
+        <di:waypoint x="1710" y="335" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Email_to_Merge_di" bpmnElement="Flow_Email_to_Merge">
+        <di:waypoint x="1610" y="310" />
+        <di:waypoint x="1685" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Push_to_Merge_di" bpmnElement="Flow_Push_to_Merge">
+        <di:waypoint x="1610" y="200" />
+        <di:waypoint x="1705" y="200" />
+        <di:waypoint x="1710" y="205" />
+        <di:waypoint x="1710" y="285" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_GW_InApp_di" bpmnElement="Flow_GW_InApp">
+        <di:waypoint x="1350" y="335" />
+        <di:waypoint x="1350" y="415" />
+        <di:waypoint x="1355" y="420" />
+        <di:waypoint x="1450" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_GW_Email_di" bpmnElement="Flow_GW_Email">
+        <di:waypoint x="1375" y="310" />
+        <di:waypoint x="1450" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_GW_Push_di" bpmnElement="Flow_GW_Push">
+        <di:waypoint x="1350" y="285" />
+        <di:waypoint x="1350" y="205" />
+        <di:waypoint x="1355" y="200" />
+        <di:waypoint x="1450" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Channel_to_GW_di" bpmnElement="Flow_Channel_to_GW">
+        <di:waypoint x="1250" y="310" />
+        <di:waypoint x="1325" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Generate_to_Channel_di" bpmnElement="Flow_Generate_to_Channel">
+        <di:waypoint x="1020" y="310" />
+        <di:waypoint x="1090" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Merge_to_Generate_di" bpmnElement="Flow_Merge_to_Generate">
+        <di:waypoint x="785" y="310" />
+        <di:waypoint x="860" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Alert_to_Merge_di" bpmnElement="Flow_Alert_to_Merge">
+        <di:waypoint x="660" y="510" />
+        <di:waypoint x="755" y="510" />
+        <di:waypoint x="760" y="505" />
+        <di:waypoint x="760" y="335" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Message_to_Merge_di" bpmnElement="Flow_Message_to_Merge">
+        <di:waypoint x="660" y="420" />
+        <di:waypoint x="755" y="420" />
+        <di:waypoint x="760" y="415" />
+        <di:waypoint x="760" y="335" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Payment_to_Merge_di" bpmnElement="Flow_Payment_to_Merge">
+        <di:waypoint x="660" y="330" />
+        <di:waypoint x="755" y="330" />
+        <di:waypoint x="760" y="335" />
+        <di:waypoint x="760" y="335" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Reminder_to_Merge_di" bpmnElement="Flow_Reminder_to_Merge">
+        <di:waypoint x="660" y="240" />
+        <di:waypoint x="755" y="240" />
+        <di:waypoint x="760" y="245" />
+        <di:waypoint x="760" y="285" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Booking_to_Merge_di" bpmnElement="Flow_Booking_to_Merge">
+        <di:waypoint x="660" y="150" />
+        <di:waypoint x="755" y="150" />
+        <di:waypoint x="760" y="155" />
+        <di:waypoint x="760" y="285" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_GW_Alert_di" bpmnElement="Flow_GW_Alert">
+        <di:waypoint x="400" y="335" />
+        <di:waypoint x="400" y="505" />
+        <di:waypoint x="405" y="510" />
+        <di:waypoint x="500" y="510" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="405" y="490" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_GW_Message_di" bpmnElement="Flow_GW_Message">
+        <di:waypoint x="400" y="335" />
+        <di:waypoint x="400" y="415" />
+        <di:waypoint x="405" y="420" />
+        <di:waypoint x="500" y="420" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="405" y="400" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_GW_Payment_di" bpmnElement="Flow_GW_Payment">
+        <di:waypoint x="425" y="310" />
+        <di:waypoint x="500" y="330" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="500" y="310" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_GW_Reminder_di" bpmnElement="Flow_GW_Reminder">
+        <di:waypoint x="400" y="290" />
+        <di:waypoint x="400" y="245" />
+        <di:waypoint x="405" y="240" />
+        <di:waypoint x="500" y="240" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="405" y="220" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_GW_Booking_di" bpmnElement="Flow_GW_Booking">
+        <di:waypoint x="400" y="285" />
+        <di:waypoint x="400" y="155" />
+        <di:waypoint x="405" y="150" />
+        <di:waypoint x="500" y="150" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="405" y="130" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Start_to_GW_di" bpmnElement="Flow_Start_to_GW">
+        <di:waypoint x="308" y="310" />
+        <di:waypoint x="375" y="310" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="272" y="292" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="262" y="333" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_EventType_di" bpmnElement="Gateway_EventType" isMarkerVisible="true">
+        <dc:Bounds x="375" y="285" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="365" y="340" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_BookingConfirm_di" bpmnElement="Task_BookingConfirm">
+        <dc:Bounds x="500" y="110" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_SessionReminder_di" bpmnElement="Task_SessionReminder">
+        <dc:Bounds x="500" y="200" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_PaymentStatus_di" bpmnElement="Task_PaymentStatus">
+        <dc:Bounds x="500" y="290" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_NewMessage_di" bpmnElement="Task_NewMessage">
+        <dc:Bounds x="500" y="380" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_PlatformAlert_di" bpmnElement="Task_PlatformAlert">
+        <dc:Bounds x="500" y="470" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_MergeEvent_di" bpmnElement="Gateway_MergeEvent" isMarkerVisible="true">
+        <dc:Bounds x="735" y="285" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_GenerateNotification_di" bpmnElement="Task_GenerateNotification">
+        <dc:Bounds x="860" y="270" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_DetermineChannel_di" bpmnElement="Task_DetermineChannel">
+        <dc:Bounds x="1090" y="270" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_SendPush_di" bpmnElement="Task_SendPush">
+        <dc:Bounds x="1450" y="160" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_SendEmail_di" bpmnElement="Task_SendEmail">
+        <dc:Bounds x="1450" y="270" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_SendInApp_di" bpmnElement="Task_SendInApp">
+        <dc:Bounds x="1450" y="380" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_SyncDevices_di" bpmnElement="Task_SyncDevices">
+        <dc:Bounds x="1810" y="270" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ReceiveNotification_di" bpmnElement="Task_ReceiveNotification">
+        <dc:Bounds x="2040" y="690" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_StoreHistory_di" bpmnElement="Task_StoreHistory">
+        <dc:Bounds x="2270" y="270" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ViewHistory_di" bpmnElement="Task_ViewHistory">
+        <dc:Bounds x="2500" y="690" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Sent_di" bpmnElement="EndEvent_Sent">
+        <dc:Bounds x="2742" y="712" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2732" y="753" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1qcyyc6_di" bpmnElement="Gateway_Channel">
+        <dc:Bounds x="1325" y="285" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0jentlw_di" bpmnElement="Gateway_MergeChannel">
+        <dc:Bounds x="1685" y="285" width="50" height="50" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

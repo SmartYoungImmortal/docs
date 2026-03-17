@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" id="Definitions_CF06" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.12.0">
+  <bpmn:collaboration id="Collaboration_CF06">
+    <bpmn:participant id="Participant_CF06" name="CF-06: Consultation Session — Advisory Platform" processRef="Process_CF06" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_CF06" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_CF06">
+      <bpmn:lane id="Lane_Advisee" name="Advisee">
+        <bpmn:flowNodeRef>Task_AdviseeJoin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ShareFiles</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_EndSession</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RateAdvisor</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ProvideFeedback</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Advisor" name="Advisor">
+        <bpmn:flowNodeRef>Task_AdvisorJoin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ProvideAdvice</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_System" name="System">
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_TriggerSession</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_SessionType</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_InitChat</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_InitVideo</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_MergeSession</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RecordSummary</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_UpdateStatus</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Complete</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_1" name="Scheduled &#10;session&#10;time reached">
+      <bpmn:outgoing>Flow_Start_to_Trigger</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Task_TriggerSession" name="Trigger session start&#10;&#38; send join links">
+      <bpmn:incoming>Flow_Start_to_Trigger</bpmn:incoming>
+      <bpmn:outgoing>Flow_Trigger_to_GW</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_SessionType" name="Session type?" isMarkerVisible="true">
+      <bpmn:incoming>Flow_Trigger_to_GW</bpmn:incoming>
+      <bpmn:outgoing>Flow_GW_Chat</bpmn:outgoing>
+      <bpmn:outgoing>Flow_GW_Video</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_InitChat" name="Initialize encrypted&#10;chat session">
+      <bpmn:incoming>Flow_GW_Chat</bpmn:incoming>
+      <bpmn:outgoing>Flow_Chat_to_Merge</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_InitVideo" name="Initialize video call&#10;session (Jitsi)">
+      <bpmn:incoming>Flow_GW_Video</bpmn:incoming>
+      <bpmn:outgoing>Flow_Video_to_Merge</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_MergeSession" name="" isMarkerVisible="true">
+      <bpmn:incoming>Flow_Chat_to_Merge</bpmn:incoming>
+      <bpmn:incoming>Flow_Video_to_Merge</bpmn:incoming>
+      <bpmn:outgoing>Flow_Merge_to_AdvisorJoin</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_AdvisorJoin" name="Advisor joins&#10;session">
+      <bpmn:incoming>Flow_Merge_to_AdvisorJoin</bpmn:incoming>
+      <bpmn:outgoing>Flow_AdvisorJoin_to_AdviseeJoin</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_AdviseeJoin" name="Advisee joins&#10;session">
+      <bpmn:incoming>Flow_AdvisorJoin_to_AdviseeJoin</bpmn:incoming>
+      <bpmn:outgoing>Flow_AdviseeJoin_to_Advice</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_ProvideAdvice" name="Advisor provides&#10;consultation &#38; guidance">
+      <bpmn:incoming>Flow_AdviseeJoin_to_Advice</bpmn:incoming>
+      <bpmn:outgoing>Flow_Advice_to_Share</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_ShareFiles" name="Share files during&#10;session (encrypted)">
+      <bpmn:incoming>Flow_Advice_to_Share</bpmn:incoming>
+      <bpmn:outgoing>Flow_Share_to_EndSession</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_EndSession" name="End consultation&#10;session">
+      <bpmn:incoming>Flow_Share_to_EndSession</bpmn:incoming>
+      <bpmn:outgoing>Flow_EndSession_to_Record</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_RecordSummary" name="Record session&#10;summary &#38; duration">
+      <bpmn:incoming>Flow_EndSession_to_Record</bpmn:incoming>
+      <bpmn:outgoing>Flow_Record_to_Rate</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_RateAdvisor" name="Rate advisor&#10;(1-5 stars)">
+      <bpmn:incoming>Flow_Record_to_Rate</bpmn:incoming>
+      <bpmn:outgoing>Flow_Rate_to_Feedback</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_ProvideFeedback" name="Provide written&#10;feedback (optional)">
+      <bpmn:incoming>Flow_Rate_to_Feedback</bpmn:incoming>
+      <bpmn:outgoing>Flow_Feedback_to_Update</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_UpdateStatus" name="Update advisor rating&#10;&#38; session status">
+      <bpmn:incoming>Flow_Feedback_to_Update</bpmn:incoming>
+      <bpmn:outgoing>Flow_Update_to_End</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_Complete" name="Consultation&#10;completed">
+      <bpmn:incoming>Flow_Update_to_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Start_to_Trigger" sourceRef="StartEvent_1" targetRef="Task_TriggerSession" />
+    <bpmn:sequenceFlow id="Flow_Trigger_to_GW" sourceRef="Task_TriggerSession" targetRef="Gateway_SessionType" />
+    <bpmn:sequenceFlow id="Flow_GW_Chat" name="Chat" sourceRef="Gateway_SessionType" targetRef="Task_InitChat" />
+    <bpmn:sequenceFlow id="Flow_GW_Video" name="Video Call" sourceRef="Gateway_SessionType" targetRef="Task_InitVideo" />
+    <bpmn:sequenceFlow id="Flow_Chat_to_Merge" sourceRef="Task_InitChat" targetRef="Gateway_MergeSession" />
+    <bpmn:sequenceFlow id="Flow_Video_to_Merge" sourceRef="Task_InitVideo" targetRef="Gateway_MergeSession" />
+    <bpmn:sequenceFlow id="Flow_Merge_to_AdvisorJoin" sourceRef="Gateway_MergeSession" targetRef="Task_AdvisorJoin" />
+    <bpmn:sequenceFlow id="Flow_AdvisorJoin_to_AdviseeJoin" sourceRef="Task_AdvisorJoin" targetRef="Task_AdviseeJoin" />
+    <bpmn:sequenceFlow id="Flow_AdviseeJoin_to_Advice" sourceRef="Task_AdviseeJoin" targetRef="Task_ProvideAdvice" />
+    <bpmn:sequenceFlow id="Flow_Advice_to_Share" sourceRef="Task_ProvideAdvice" targetRef="Task_ShareFiles" />
+    <bpmn:sequenceFlow id="Flow_Share_to_EndSession" sourceRef="Task_ShareFiles" targetRef="Task_EndSession" />
+    <bpmn:sequenceFlow id="Flow_EndSession_to_Record" sourceRef="Task_EndSession" targetRef="Task_RecordSummary" />
+    <bpmn:sequenceFlow id="Flow_Record_to_Rate" sourceRef="Task_RecordSummary" targetRef="Task_RateAdvisor" />
+    <bpmn:sequenceFlow id="Flow_Rate_to_Feedback" sourceRef="Task_RateAdvisor" targetRef="Task_ProvideFeedback" />
+    <bpmn:sequenceFlow id="Flow_Feedback_to_Update" sourceRef="Task_ProvideFeedback" targetRef="Task_UpdateStatus" />
+    <bpmn:sequenceFlow id="Flow_Update_to_End" sourceRef="Task_UpdateStatus" targetRef="EndEvent_Complete" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_CF06">
+    <bpmndi:BPMNPlane id="BPMNPlane_CF06" bpmnElement="Collaboration_CF06">
+      <bpmndi:BPMNShape id="Participant_CF06_di" bpmnElement="Participant_CF06" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="2800" height="900" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_System_di" bpmnElement="Lane_System" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="2770" height="300" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Advisor_di" bpmnElement="Lane_Advisor" isHorizontal="true">
+        <dc:Bounds x="190" y="380" width="2770" height="250" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Advisee_di" bpmnElement="Lane_Advisee" isHorizontal="true">
+        <dc:Bounds x="190" y="630" width="2770" height="350" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Update_to_End_di" bpmnElement="Flow_Update_to_End">
+        <di:waypoint x="2620" y="230" />
+        <di:waypoint x="2702" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Feedback_to_Update_di" bpmnElement="Flow_Feedback_to_Update">
+        <di:waypoint x="2540" y="760" />
+        <di:waypoint x="2540" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Rate_to_Feedback_di" bpmnElement="Flow_Rate_to_Feedback">
+        <di:waypoint x="2390" y="800" />
+        <di:waypoint x="2460" y="800" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Record_to_Rate_di" bpmnElement="Flow_Record_to_Rate">
+        <di:waypoint x="2160" y="230" />
+        <di:waypoint x="2190" y="230" />
+        <di:waypoint x="2195" y="235" />
+        <di:waypoint x="2195" y="795" />
+        <di:waypoint x="2200" y="800" />
+        <di:waypoint x="2230" y="800" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_EndSession_to_Record_di" bpmnElement="Flow_EndSession_to_Record">
+        <di:waypoint x="1930" y="800" />
+        <di:waypoint x="1960" y="800" />
+        <di:waypoint x="1965" y="795" />
+        <di:waypoint x="1965" y="235" />
+        <di:waypoint x="1970" y="230" />
+        <di:waypoint x="2000" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Share_to_EndSession_di" bpmnElement="Flow_Share_to_EndSession">
+        <di:waypoint x="1700" y="800" />
+        <di:waypoint x="1770" y="800" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Advice_to_Share_di" bpmnElement="Flow_Advice_to_Share">
+        <di:waypoint x="1470" y="500" />
+        <di:waypoint x="1500" y="500" />
+        <di:waypoint x="1505" y="505" />
+        <di:waypoint x="1505" y="795" />
+        <di:waypoint x="1510" y="800" />
+        <di:waypoint x="1540" y="800" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_AdviseeJoin_to_Advice_di" bpmnElement="Flow_AdviseeJoin_to_Advice">
+        <di:waypoint x="1230" y="800" />
+        <di:waypoint x="1265" y="800" />
+        <di:waypoint x="1270" y="795" />
+        <di:waypoint x="1270" y="505" />
+        <di:waypoint x="1275" y="500" />
+        <di:waypoint x="1310" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_AdvisorJoin_to_AdviseeJoin_di" bpmnElement="Flow_AdvisorJoin_to_AdviseeJoin">
+        <di:waypoint x="1150" y="540" />
+        <di:waypoint x="1150" y="760" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Merge_to_AdvisorJoin_di" bpmnElement="Flow_Merge_to_AdvisorJoin">
+        <di:waypoint x="1015" y="230" />
+        <di:waypoint x="1037" y="230" />
+        <di:waypoint x="1042" y="235" />
+        <di:waypoint x="1042" y="495" />
+        <di:waypoint x="1047" y="500" />
+        <di:waypoint x="1070" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Video_to_Merge_di" bpmnElement="Flow_Video_to_Merge">
+        <di:waypoint x="890" y="310" />
+        <di:waypoint x="985" y="310" />
+        <di:waypoint x="990" y="305" />
+        <di:waypoint x="990" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Chat_to_Merge_di" bpmnElement="Flow_Chat_to_Merge">
+        <di:waypoint x="890" y="160" />
+        <di:waypoint x="985" y="160" />
+        <di:waypoint x="990" y="165" />
+        <di:waypoint x="990" y="205" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_GW_Video_di" bpmnElement="Flow_GW_Video">
+        <di:waypoint x="620" y="255" />
+        <di:waypoint x="620" y="305" />
+        <di:waypoint x="625" y="310" />
+        <di:waypoint x="730" y="310" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="625" y="290" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_GW_Chat_di" bpmnElement="Flow_GW_Chat">
+        <di:waypoint x="620" y="205" />
+        <di:waypoint x="620" y="165" />
+        <di:waypoint x="625" y="160" />
+        <di:waypoint x="730" y="160" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="625" y="140" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Trigger_to_GW_di" bpmnElement="Flow_Trigger_to_GW">
+        <di:waypoint x="530" y="230" />
+        <di:waypoint x="595" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Start_to_Trigger_di" bpmnElement="Flow_Start_to_Trigger">
+        <di:waypoint x="308" y="230" />
+        <di:waypoint x="370" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="272" y="212" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="262" y="253" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_TriggerSession_di" bpmnElement="Task_TriggerSession">
+        <dc:Bounds x="370" y="190" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_SessionType_di" bpmnElement="Gateway_SessionType" isMarkerVisible="true">
+        <dc:Bounds x="595" y="205" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="655" y="223" width="70" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_InitChat_di" bpmnElement="Task_InitChat">
+        <dc:Bounds x="730" y="120" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_InitVideo_di" bpmnElement="Task_InitVideo">
+        <dc:Bounds x="730" y="270" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_MergeSession_di" bpmnElement="Gateway_MergeSession" isMarkerVisible="true">
+        <dc:Bounds x="965" y="205" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AdvisorJoin_di" bpmnElement="Task_AdvisorJoin">
+        <dc:Bounds x="1070" y="460" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AdviseeJoin_di" bpmnElement="Task_AdviseeJoin">
+        <dc:Bounds x="1070" y="760" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ProvideAdvice_di" bpmnElement="Task_ProvideAdvice">
+        <dc:Bounds x="1310" y="460" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ShareFiles_di" bpmnElement="Task_ShareFiles">
+        <dc:Bounds x="1540" y="760" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_EndSession_di" bpmnElement="Task_EndSession">
+        <dc:Bounds x="1770" y="760" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_RecordSummary_di" bpmnElement="Task_RecordSummary">
+        <dc:Bounds x="2000" y="190" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_RateAdvisor_di" bpmnElement="Task_RateAdvisor">
+        <dc:Bounds x="2230" y="760" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ProvideFeedback_di" bpmnElement="Task_ProvideFeedback">
+        <dc:Bounds x="2460" y="760" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_UpdateStatus_di" bpmnElement="Task_UpdateStatus">
+        <dc:Bounds x="2460" y="190" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Complete_di" bpmnElement="EndEvent_Complete">
+        <dc:Bounds x="2702" y="212" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2692" y="253" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

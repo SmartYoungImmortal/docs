@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" id="Definitions_CF02" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.12.0">
+  <bpmn:collaboration id="Collaboration_CF02">
+    <bpmn:participant id="Participant_CF02" name="CF-02: Advisor Discovery &#38; Matching — Advisory Platform" processRef="Process_CF02" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_CF02" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_CF02">
+      <bpmn:lane id="Lane_System" name="System">
+        <bpmn:flowNodeRef>Task_AnalyzeNeeds</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_MatchAdvisors</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_DisplayResults</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ConfirmSelection</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Selected</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Advisee" name="Advisee">
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_BrowseProfiles</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ViewDetails</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Satisfied</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SelectAdvisor</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_FillProblem</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_1" name="Advisee needs&#10;consultation">
+      <bpmn:outgoing>Flow_Start_to_Fill</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Task_AnalyzeNeeds" name="Analyze advisee&#10;needs &#38; problem type">
+      <bpmn:incoming>Flow_Fill_to_Analyze</bpmn:incoming>
+      <bpmn:outgoing>Flow_Analyze_to_Match</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_MatchAdvisors" name="Match &#38; rank advisors&#10;by expertise &#38; availability">
+      <bpmn:incoming>Flow_Analyze_to_Match</bpmn:incoming>
+      <bpmn:outgoing>Flow_Match_to_Display</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_DisplayResults" name="Display matched&#10;advisor list">
+      <bpmn:incoming>Flow_Match_to_Display</bpmn:incoming>
+      <bpmn:outgoing>Flow_Display_to_Browse</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_BrowseProfiles" name="Browse advisor profiles,&#10;ratings &#38; certificates">
+      <bpmn:incoming>Flow_Display_to_Browse</bpmn:incoming>
+      <bpmn:incoming>Flow_GW_No</bpmn:incoming>
+      <bpmn:outgoing>Flow_Browse_to_View</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_ViewDetails" name="View advisor details&#10;&#38; past reviews">
+      <bpmn:incoming>Flow_Browse_to_View</bpmn:incoming>
+      <bpmn:outgoing>Flow_View_to_GW</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_Satisfied" name="Satisfied with&#10;advisor?" isMarkerVisible="true">
+      <bpmn:incoming>Flow_View_to_GW</bpmn:incoming>
+      <bpmn:outgoing>Flow_GW_Yes</bpmn:outgoing>
+      <bpmn:outgoing>Flow_GW_No</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_SelectAdvisor" name="Select preferred&#10;advisor">
+      <bpmn:incoming>Flow_GW_Yes</bpmn:incoming>
+      <bpmn:outgoing>Flow_Select_to_Confirm</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_ConfirmSelection" name="Confirm advisor&#10;selection &#38; notify advisor">
+      <bpmn:incoming>Flow_Select_to_Confirm</bpmn:incoming>
+      <bpmn:outgoing>Flow_Confirm_to_End</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_Selected" name="Advisor selected&#10;successfully">
+      <bpmn:incoming>Flow_Confirm_to_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Start_to_Fill" sourceRef="StartEvent_1" targetRef="Task_FillProblem" />
+    <bpmn:sequenceFlow id="Flow_Fill_to_Analyze" sourceRef="Task_FillProblem" targetRef="Task_AnalyzeNeeds" />
+    <bpmn:sequenceFlow id="Flow_Analyze_to_Match" sourceRef="Task_AnalyzeNeeds" targetRef="Task_MatchAdvisors" />
+    <bpmn:sequenceFlow id="Flow_Match_to_Display" sourceRef="Task_MatchAdvisors" targetRef="Task_DisplayResults" />
+    <bpmn:sequenceFlow id="Flow_Display_to_Browse" sourceRef="Task_DisplayResults" targetRef="Task_BrowseProfiles" />
+    <bpmn:sequenceFlow id="Flow_Browse_to_View" sourceRef="Task_BrowseProfiles" targetRef="Task_ViewDetails" />
+    <bpmn:sequenceFlow id="Flow_View_to_GW" sourceRef="Task_ViewDetails" targetRef="Gateway_Satisfied" />
+    <bpmn:sequenceFlow id="Flow_GW_Yes" name="Yes" sourceRef="Gateway_Satisfied" targetRef="Task_SelectAdvisor" />
+    <bpmn:sequenceFlow id="Flow_GW_No" name="No — Browse &#10;more" sourceRef="Gateway_Satisfied" targetRef="Task_BrowseProfiles" />
+    <bpmn:sequenceFlow id="Flow_Select_to_Confirm" sourceRef="Task_SelectAdvisor" targetRef="Task_ConfirmSelection" />
+    <bpmn:sequenceFlow id="Flow_Confirm_to_End" sourceRef="Task_ConfirmSelection" targetRef="EndEvent_Selected" />
+    <bpmn:userTask id="Task_FillProblem" name="Fill in problem description&#10;/ consultation form">
+      <bpmn:incoming>Flow_Start_to_Fill</bpmn:incoming>
+      <bpmn:outgoing>Flow_Fill_to_Analyze</bpmn:outgoing>
+    </bpmn:userTask>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_CF02">
+    <bpmndi:BPMNPlane id="BPMNPlane_CF02" bpmnElement="Collaboration_CF02">
+      <bpmndi:BPMNShape id="Participant_CF02_di" bpmnElement="Participant_CF02" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="2100" height="650" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Advisee_di" bpmnElement="Lane_Advisee" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="2070" height="330" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_System_di" bpmnElement="Lane_System" isHorizontal="true">
+        <dc:Bounds x="190" y="410" width="2070" height="320" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Confirm_to_End_di" bpmnElement="Flow_Confirm_to_End">
+        <di:waypoint x="1920" y="570" />
+        <di:waypoint x="2002" y="570" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Select_to_Confirm_di" bpmnElement="Flow_Select_to_Confirm">
+        <di:waypoint x="1700" y="240" />
+        <di:waypoint x="1725" y="240" />
+        <di:waypoint x="1730" y="245" />
+        <di:waypoint x="1730" y="565" />
+        <di:waypoint x="1735" y="570" />
+        <di:waypoint x="1760" y="570" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_GW_No_di" bpmnElement="Flow_GW_No">
+        <di:waypoint x="1450" y="265" />
+        <di:waypoint x="1450" y="335" />
+        <di:waypoint x="1445" y="340" />
+        <di:waypoint x="1065" y="340" />
+        <di:waypoint x="1060" y="335" />
+        <di:waypoint x="1060" y="280" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1116" y="306" width="68" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_GW_Yes_di" bpmnElement="Flow_GW_Yes">
+        <di:waypoint x="1475" y="240" />
+        <di:waypoint x="1540" y="240" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1501" y="220" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_View_to_GW_di" bpmnElement="Flow_View_to_GW">
+        <di:waypoint x="1360" y="240" />
+        <di:waypoint x="1425" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Browse_to_View_di" bpmnElement="Flow_Browse_to_View">
+        <di:waypoint x="1140" y="240" />
+        <di:waypoint x="1200" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Display_to_Browse_di" bpmnElement="Flow_Display_to_Browse">
+        <di:waypoint x="1060" y="530" />
+        <di:waypoint x="1060" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Match_to_Display_di" bpmnElement="Flow_Match_to_Display">
+        <di:waypoint x="920" y="570" />
+        <di:waypoint x="980" y="570" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Analyze_to_Match_di" bpmnElement="Flow_Analyze_to_Match">
+        <di:waypoint x="700" y="570" />
+        <di:waypoint x="760" y="570" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Fill_to_Analyze_di" bpmnElement="Flow_Fill_to_Analyze">
+        <di:waypoint x="490" y="240" />
+        <di:waypoint x="515" y="240" />
+        <di:waypoint x="515" y="570" />
+        <di:waypoint x="540" y="570" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Start_to_Fill_di" bpmnElement="Flow_Start_to_Fill">
+        <di:waypoint x="308" y="240" />
+        <di:waypoint x="330" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="272" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="254" y="263" width="72" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AnalyzeNeeds_di" bpmnElement="Task_AnalyzeNeeds">
+        <dc:Bounds x="540" y="530" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_MatchAdvisors_di" bpmnElement="Task_MatchAdvisors">
+        <dc:Bounds x="760" y="530" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_DisplayResults_di" bpmnElement="Task_DisplayResults">
+        <dc:Bounds x="980" y="530" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_BrowseProfiles_di" bpmnElement="Task_BrowseProfiles">
+        <dc:Bounds x="980" y="200" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ViewDetails_di" bpmnElement="Task_ViewDetails">
+        <dc:Bounds x="1200" y="200" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Satisfied_di" bpmnElement="Gateway_Satisfied" isMarkerVisible="true">
+        <dc:Bounds x="1425" y="215" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1423" y="186" width="65" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_SelectAdvisor_di" bpmnElement="Task_SelectAdvisor">
+        <dc:Bounds x="1540" y="200" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ConfirmSelection_di" bpmnElement="Task_ConfirmSelection">
+        <dc:Bounds x="1760" y="530" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Selected_di" bpmnElement="EndEvent_Selected">
+        <dc:Bounds x="2002" y="552" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1992" y="593" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_FillProblem_di" bpmnElement="Task_FillProblem">
+        <dc:Bounds x="330" y="200" width="160" height="80" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

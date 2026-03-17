@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" id="Definitions_CF08" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.12.0">
+  <bpmn:collaboration id="Collaboration_CF08">
+    <bpmn:participant id="Participant_CF08" name="CF-08: Off-Platform Detection — Advisory Platform" processRef="Process_CF08" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_CF08" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_CF08">
+      <bpmn:lane id="Lane_Admin" name="Admin">
+        <bpmn:flowNodeRef>Task_ReviewCase</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_AdminDecision</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_162vbki</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ConfirmViolation</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ApplyFinalAction</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Resolved</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_DismissFlag</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Dismissed</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_System" name="System">
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_MonitorChat</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AnalyzePatterns</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Detected</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ContinueMonitor</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_NoViolation</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_FlagMessage</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CalculateConfidence</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Confidence</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_LogWarning</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ApplyPenalty</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ReduceVisibility</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_NotifyAdvisor</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AlertAdmin</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_1" name="Chat message&#10;sent in session">
+      <bpmn:outgoing>Flow_Start_to_Monitor</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Task_MonitorChat" name="Monitor chat&#10;communication patterns">
+      <bpmn:incoming>Flow_Start_to_Monitor</bpmn:incoming>
+      <bpmn:outgoing>Flow_Monitor_to_Analyze</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_AnalyzePatterns" name="Analyze message for&#10;off-platform signals">
+      <bpmn:incoming>Flow_Monitor_to_Analyze</bpmn:incoming>
+      <bpmn:outgoing>Flow_Analyze_to_GW</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_Detected" name="Off-platform&#10;signal detected?" isMarkerVisible="true">
+      <bpmn:incoming>Flow_Analyze_to_GW</bpmn:incoming>
+      <bpmn:outgoing>Flow_Detected_No</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Detected_Yes</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_ContinueMonitor" name="Continue normal&#10;monitoring">
+      <bpmn:incoming>Flow_Detected_No</bpmn:incoming>
+      <bpmn:outgoing>Flow_Continue_to_End</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_NoViolation" name="No violation&#10;detected">
+      <bpmn:incoming>Flow_Continue_to_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Task_FlagMessage" name="Flag message&#10;&#38; record evidence">
+      <bpmn:incoming>Flow_Detected_Yes</bpmn:incoming>
+      <bpmn:outgoing>Flow_Flag_to_Confidence</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_CalculateConfidence" name="Calculate violation&#10;confidence score">
+      <bpmn:incoming>Flow_Flag_to_Confidence</bpmn:incoming>
+      <bpmn:outgoing>Flow_Confidence_to_GW</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_Confidence" name="Confidence&#10;level?" isMarkerVisible="true">
+      <bpmn:incoming>Flow_Confidence_to_GW</bpmn:incoming>
+      <bpmn:outgoing>Flow_Low_Confidence</bpmn:outgoing>
+      <bpmn:outgoing>Flow_High_Confidence</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_LogWarning" name="Log warning&#10;for future reference">
+      <bpmn:incoming>Flow_Low_Confidence</bpmn:incoming>
+      <bpmn:outgoing>Flow_Log_to_Monitor</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_ApplyPenalty" name="Apply automatic&#10;penalty points">
+      <bpmn:incoming>Flow_High_Confidence</bpmn:incoming>
+      <bpmn:outgoing>Flow_Penalty_to_Reduce</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_ReduceVisibility" name="Reduce advisor&#10;visibility / ranking">
+      <bpmn:incoming>Flow_Penalty_to_Reduce</bpmn:incoming>
+      <bpmn:outgoing>Flow_Reduce_to_Notify</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="Task_NotifyAdvisor" name="Notify advisor:&#10;Policy violation warning">
+      <bpmn:incoming>Flow_Reduce_to_Notify</bpmn:incoming>
+      <bpmn:outgoing>Flow_Notify_to_Alert</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Task_AlertAdmin" name="Send alert to&#10;admin for review">
+      <bpmn:incoming>Flow_Notify_to_Alert</bpmn:incoming>
+      <bpmn:outgoing>Flow_Alert_to_Review</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:userTask id="Task_ReviewCase" name="Review flagged case&#10;&#38; evidence">
+      <bpmn:incoming>Flow_02mitug</bpmn:incoming>
+      <bpmn:outgoing>Flow_Review_to_GW</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_AdminDecision" name="Admin decision?" isMarkerVisible="true">
+      <bpmn:incoming>Flow_Review_to_GW</bpmn:incoming>
+      <bpmn:outgoing>Flow_Admin_Dismiss</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Admin_Confirm</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_162vbki" name="" isMarkerVisible="true">
+      <bpmn:incoming>Flow_Log_to_Monitor</bpmn:incoming>
+      <bpmn:incoming>Flow_Alert_to_Review</bpmn:incoming>
+      <bpmn:outgoing>Flow_02mitug</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_ConfirmViolation" name="Confirm violation&#10;&#38; set severity">
+      <bpmn:incoming>Flow_Admin_Confirm</bpmn:incoming>
+      <bpmn:outgoing>Flow_Confirm_to_Action</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_ApplyFinalAction" name="Apply final action&#10;(warning / suspension / &#10;ban)">
+      <bpmn:incoming>Flow_Confirm_to_Action</bpmn:incoming>
+      <bpmn:outgoing>Flow_Action_to_End</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_Resolved" name="Violation case&#10;resolved">
+      <bpmn:incoming>Flow_Action_to_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Task_DismissFlag" name="Dismiss flag&#10;&#38; restore ranking">
+      <bpmn:incoming>Flow_Admin_Dismiss</bpmn:incoming>
+      <bpmn:outgoing>Flow_Dismiss_to_End</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_Dismissed" name="Flag dismissed">
+      <bpmn:incoming>Flow_Dismiss_to_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Start_to_Monitor" sourceRef="StartEvent_1" targetRef="Task_MonitorChat" />
+    <bpmn:sequenceFlow id="Flow_Monitor_to_Analyze" sourceRef="Task_MonitorChat" targetRef="Task_AnalyzePatterns" />
+    <bpmn:sequenceFlow id="Flow_Analyze_to_GW" sourceRef="Task_AnalyzePatterns" targetRef="Gateway_Detected" />
+    <bpmn:sequenceFlow id="Flow_Detected_No" name="No" sourceRef="Gateway_Detected" targetRef="Task_ContinueMonitor" />
+    <bpmn:sequenceFlow id="Flow_Detected_Yes" name="Yes" sourceRef="Gateway_Detected" targetRef="Task_FlagMessage" />
+    <bpmn:sequenceFlow id="Flow_Continue_to_End" sourceRef="Task_ContinueMonitor" targetRef="EndEvent_NoViolation" />
+    <bpmn:sequenceFlow id="Flow_Flag_to_Confidence" sourceRef="Task_FlagMessage" targetRef="Task_CalculateConfidence" />
+    <bpmn:sequenceFlow id="Flow_Confidence_to_GW" sourceRef="Task_CalculateConfidence" targetRef="Gateway_Confidence" />
+    <bpmn:sequenceFlow id="Flow_Low_Confidence" name="Low" sourceRef="Gateway_Confidence" targetRef="Task_LogWarning" />
+    <bpmn:sequenceFlow id="Flow_High_Confidence" name="High" sourceRef="Gateway_Confidence" targetRef="Task_ApplyPenalty" />
+    <bpmn:sequenceFlow id="Flow_Log_to_Monitor" sourceRef="Task_LogWarning" targetRef="Gateway_162vbki" />
+    <bpmn:sequenceFlow id="Flow_Penalty_to_Reduce" sourceRef="Task_ApplyPenalty" targetRef="Task_ReduceVisibility" />
+    <bpmn:sequenceFlow id="Flow_Reduce_to_Notify" sourceRef="Task_ReduceVisibility" targetRef="Task_NotifyAdvisor" />
+    <bpmn:sequenceFlow id="Flow_Notify_to_Alert" sourceRef="Task_NotifyAdvisor" targetRef="Task_AlertAdmin" />
+    <bpmn:sequenceFlow id="Flow_Alert_to_Review" sourceRef="Task_AlertAdmin" targetRef="Gateway_162vbki" />
+    <bpmn:sequenceFlow id="Flow_Review_to_GW" sourceRef="Task_ReviewCase" targetRef="Gateway_AdminDecision" />
+    <bpmn:sequenceFlow id="Flow_Admin_Dismiss" name="Dismiss" sourceRef="Gateway_AdminDecision" targetRef="Task_DismissFlag" />
+    <bpmn:sequenceFlow id="Flow_Admin_Confirm" name="Confirm violation" sourceRef="Gateway_AdminDecision" targetRef="Task_ConfirmViolation" />
+    <bpmn:sequenceFlow id="Flow_Dismiss_to_End" sourceRef="Task_DismissFlag" targetRef="EndEvent_Dismissed" />
+    <bpmn:sequenceFlow id="Flow_Confirm_to_Action" sourceRef="Task_ConfirmViolation" targetRef="Task_ApplyFinalAction" />
+    <bpmn:sequenceFlow id="Flow_Action_to_End" sourceRef="Task_ApplyFinalAction" targetRef="EndEvent_Resolved" />
+    <bpmn:sequenceFlow id="Flow_02mitug" sourceRef="Gateway_162vbki" targetRef="Task_ReviewCase" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_CF08">
+    <bpmndi:BPMNPlane id="BPMNPlane_CF08" bpmnElement="Collaboration_CF08">
+      <bpmndi:BPMNShape id="Participant_CF08_di" bpmnElement="Participant_CF08" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="2700" height="750" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_System_di" bpmnElement="Lane_System" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="2670" height="430" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Admin_di" bpmnElement="Lane_Admin" isHorizontal="true">
+        <dc:Bounds x="190" y="510" width="2670" height="320" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_02mitug_di" bpmnElement="Flow_02mitug">
+        <di:waypoint x="1885" y="660" />
+        <di:waypoint x="2010" y="660" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Action_to_End_di" bpmnElement="Flow_Action_to_End">
+        <di:waypoint x="2740" y="770" />
+        <di:waypoint x="2782" y="770" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Confirm_to_Action_di" bpmnElement="Flow_Confirm_to_Action">
+        <di:waypoint x="2530" y="770" />
+        <di:waypoint x="2580" y="770" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Dismiss_to_End_di" bpmnElement="Flow_Dismiss_to_End">
+        <di:waypoint x="2530" y="560" />
+        <di:waypoint x="2592" y="560" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Admin_Confirm_di" bpmnElement="Flow_Admin_Confirm">
+        <di:waypoint x="2270" y="685" />
+        <di:waypoint x="2270" y="765" />
+        <di:waypoint x="2275" y="770" />
+        <di:waypoint x="2370" y="770" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2279" y="743" width="82" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Admin_Dismiss_di" bpmnElement="Flow_Admin_Dismiss">
+        <di:waypoint x="2270" y="635" />
+        <di:waypoint x="2270" y="565" />
+        <di:waypoint x="2275" y="560" />
+        <di:waypoint x="2370" y="560" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2275" y="540" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Review_to_GW_di" bpmnElement="Flow_Review_to_GW">
+        <di:waypoint x="2170" y="660" />
+        <di:waypoint x="2245" y="660" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Alert_to_Review_di" bpmnElement="Flow_Alert_to_Review">
+        <di:waypoint x="1860" y="450" />
+        <di:waypoint x="1860" y="635" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Notify_to_Alert_di" bpmnElement="Flow_Notify_to_Alert">
+        <di:waypoint x="1860" y="340" />
+        <di:waypoint x="1860" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Reduce_to_Notify_di" bpmnElement="Flow_Reduce_to_Notify">
+        <di:waypoint x="1860" y="220" />
+        <di:waypoint x="1860" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Penalty_to_Reduce_di" bpmnElement="Flow_Penalty_to_Reduce">
+        <di:waypoint x="1710" y="180" />
+        <di:waypoint x="1780" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Log_to_Monitor_di" bpmnElement="Flow_Log_to_Monitor">
+        <di:waypoint x="1450" y="450" />
+        <di:waypoint x="1450" y="655" />
+        <di:waypoint x="1455" y="660" />
+        <di:waypoint x="1830" y="660" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_High_Confidence_di" bpmnElement="Flow_High_Confidence">
+        <di:waypoint x="1450" y="255" />
+        <di:waypoint x="1450" y="185" />
+        <di:waypoint x="1455" y="180" />
+        <di:waypoint x="1550" y="180" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1455" y="160" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Low_Confidence_di" bpmnElement="Flow_Low_Confidence">
+        <di:waypoint x="1450" y="305" />
+        <di:waypoint x="1450" y="370" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1450" y="350" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Confidence_to_GW_di" bpmnElement="Flow_Confidence_to_GW">
+        <di:waypoint x="1350" y="280" />
+        <di:waypoint x="1425" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Flag_to_Confidence_di" bpmnElement="Flow_Flag_to_Confidence">
+        <di:waypoint x="1120" y="280" />
+        <di:waypoint x="1190" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Continue_to_End_di" bpmnElement="Flow_Continue_to_End">
+        <di:waypoint x="970" y="410" />
+        <di:waypoint x="1042" y="410" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Detected_Yes_di" bpmnElement="Flow_Detected_Yes">
+        <di:waypoint x="885" y="280" />
+        <di:waypoint x="960" y="280" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="921" y="260" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Detected_No_di" bpmnElement="Flow_Detected_No">
+        <di:waypoint x="860" y="305" />
+        <di:waypoint x="860" y="370" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="860" y="350" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Analyze_to_GW_di" bpmnElement="Flow_Analyze_to_GW">
+        <di:waypoint x="760" y="280" />
+        <di:waypoint x="835" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Monitor_to_Analyze_di" bpmnElement="Flow_Monitor_to_Analyze">
+        <di:waypoint x="530" y="280" />
+        <di:waypoint x="600" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Start_to_Monitor_di" bpmnElement="Flow_Start_to_Monitor">
+        <di:waypoint x="308" y="280" />
+        <di:waypoint x="370" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="272" y="262" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="262" y="303" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_MonitorChat_di" bpmnElement="Task_MonitorChat">
+        <dc:Bounds x="370" y="240" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AnalyzePatterns_di" bpmnElement="Task_AnalyzePatterns">
+        <dc:Bounds x="600" y="240" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Detected_di" bpmnElement="Gateway_Detected" isMarkerVisible="true">
+        <dc:Bounds x="835" y="255" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="825" y="310" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ContinueMonitor_di" bpmnElement="Task_ContinueMonitor">
+        <dc:Bounds x="810" y="370" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_NoViolation_di" bpmnElement="EndEvent_NoViolation">
+        <dc:Bounds x="1042" y="392" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1032" y="433" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_FlagMessage_di" bpmnElement="Task_FlagMessage">
+        <dc:Bounds x="960" y="240" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_CalculateConfidence_di" bpmnElement="Task_CalculateConfidence">
+        <dc:Bounds x="1190" y="240" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Confidence_di" bpmnElement="Gateway_Confidence" isMarkerVisible="true">
+        <dc:Bounds x="1425" y="255" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1415" y="310" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_LogWarning_di" bpmnElement="Task_LogWarning">
+        <dc:Bounds x="1400" y="370" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ApplyPenalty_di" bpmnElement="Task_ApplyPenalty">
+        <dc:Bounds x="1550" y="140" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ReduceVisibility_di" bpmnElement="Task_ReduceVisibility">
+        <dc:Bounds x="1780" y="140" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_NotifyAdvisor_di" bpmnElement="Task_NotifyAdvisor">
+        <dc:Bounds x="1780" y="260" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AlertAdmin_di" bpmnElement="Task_AlertAdmin">
+        <dc:Bounds x="1780" y="370" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ReviewCase_di" bpmnElement="Task_ReviewCase">
+        <dc:Bounds x="2010" y="620" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_AdminDecision_di" bpmnElement="Gateway_AdminDecision" isMarkerVisible="true">
+        <dc:Bounds x="2245" y="635" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2300" y="653" width="80" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_162vbki_di" bpmnElement="Gateway_162vbki" isMarkerVisible="true">
+        <dc:Bounds x="1835" y="635" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ConfirmViolation_di" bpmnElement="Task_ConfirmViolation">
+        <dc:Bounds x="2370" y="730" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ApplyFinalAction_di" bpmnElement="Task_ApplyFinalAction">
+        <dc:Bounds x="2580" y="730" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Resolved_di" bpmnElement="EndEvent_Resolved">
+        <dc:Bounds x="2782" y="752" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2772" y="793" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_DismissFlag_di" bpmnElement="Task_DismissFlag">
+        <dc:Bounds x="2370" y="520" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Dismissed_di" bpmnElement="EndEvent_Dismissed">
+        <dc:Bounds x="2592" y="542" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2582" y="583" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
