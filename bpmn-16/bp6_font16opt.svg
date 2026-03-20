@@ -1,0 +1,632 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- created with bpmn-js / http://bpmn.io -->
+<svg width="2810" height="910" version="1.1" viewBox="155 75 2810 910" xmlns="http://www.w3.org/2000/svg">
+ <g class="djs-visual" transform="translate(160,80)">
+  <rect width="2800" height="900" rx="0" ry="0" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5px"/>
+  <path d="m30 0v900" fill="none" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5px"/>
+  <text class="djs-label" transform="rotate(-90)" x="-604.46277" y="146.13281" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="-604.46277" y="20.932817">CF-06: Consultation Session, Advisory Platform</tspan></text>
+ </g>
+ <g fill="none">
+  <g stroke-opacity="0">
+   <rect class="djs-hit djs-hit-no-move" x="160" y="80" width="2800" height="900"/>
+   <rect class="djs-hit djs-hit-click-stroke" x="160" y="80" width="2800" height="900"/>
+   <rect class="djs-hit djs-hit-all" x="160" y="80" width="30" height="900"/>
+  </g>
+  <rect class="djs-outline" x="155" y="75" width="2810" height="910" rx="4"/>
+ </g>
+ <g class="djs-group">
+  <g class="djs-element djs-shape" transform="translate(190,80)" display="block" data-element-id="Lane_System">
+   <g class="djs-visual">
+    <rect width="2770" height="300" rx="0" ry="0" fill="#fff" fill-opacity=".25" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5px"/>
+    <text class="djs-label" transform="rotate(-90)" x="-196.39838" y="46.812698" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="-196.39838" y="21.6127">System</tspan></text>
+   </g>
+   <g fill="none">
+    <g stroke-opacity="0">
+     <rect class="djs-hit djs-hit-no-move" width="2770" height="300"/>
+     <rect class="djs-hit djs-hit-click-stroke" width="2770" height="300"/>
+     <rect class="djs-hit djs-hit-all" width="30" height="300"/>
+    </g>
+    <rect class="djs-outline" x="-5" y="-5" width="2780" height="310" rx="4"/>
+   </g>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(190,380)" display="block" data-element-id="Lane_Advisor">
+   <g class="djs-visual">
+    <rect width="2770" height="250" rx="0" ry="0" fill="#fff" fill-opacity=".25" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5px"/>
+    <text class="djs-label" transform="rotate(-90)" x="-146.39838" y="41.659084" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="-146.39838" y="24.792387">Advisor</tspan></text>
+   </g>
+   <g fill="none">
+    <g stroke-opacity="0">
+     <rect class="djs-hit djs-hit-no-move" width="2770" height="250"/>
+     <rect class="djs-hit djs-hit-click-stroke" width="2770" height="250"/>
+     <rect class="djs-hit djs-hit-all" width="30" height="250"/>
+    </g>
+    <rect class="djs-outline" x="-5" y="-5" width="2780" height="260" rx="4"/>
+   </g>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(190,630)" display="block" data-element-id="Lane_Advisee">
+   <g class="djs-visual">
+    <rect width="2770" height="350" rx="0" ry="0" fill="#fff" fill-opacity=".25" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5px"/>
+    <text class="djs-label" transform="rotate(-90)" x="-246.39838" y="58.325684" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="-246.39838" y="24.792387">Advisee</tspan></text>
+   </g>
+   <g fill="none">
+    <g stroke-opacity="0">
+     <rect class="djs-hit djs-hit-no-move" width="2770" height="350"/>
+     <rect class="djs-hit djs-hit-click-stroke" width="2770" height="350"/>
+     <rect class="djs-hit djs-hit-all" width="30" height="350"/>
+    </g>
+    <rect class="djs-outline" x="-5" y="-5" width="2780" height="360" rx="4"/>
+   </g>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(272,212)" display="block" data-element-id="StartEvent_1">
+   <g class="djs-visual">
+    <circle cx="18" cy="18" r="18" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="52.36" height="52.36" fill="none" stroke-opacity="0"/>
+   <circle class="djs-outline" cx="18" cy="18" r="23" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(270,253)" display="block" data-element-id="StartEvent_1_label">
+   <g class="djs-visual">
+    <text class="djs-label" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="0" y="14.4">Scheduled</tspan><tspan x="4.5696998" y="33.599998">session</tspan><tspan x="0" y="52.799999">time reached</tspan></text>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="93.09" height="58.18" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="-5" y="-5" width="74" height="50" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(370,190)" display="block" data-element-id="Task_TriggerSession">
+   <g class="djs-visual">
+    <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+    <text class="djs-label" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="7.8555999" y="35.200001">Trigger session start</tspan><tspan x="22.2222" y="54.400002">&amp; send join links</tspan></text>
+    <g fill="#fff">
+     <circle transform="translate(6,6)" cx="5" cy="5" r="5"/>
+     <path d="m12 18v-1.7134c0.35233-0.0705 0.70393-0.17838 1.0476-0.32133 0.34442-0.14465 0.66582-0.32133 0.96638-0.52145l1.1943 1.18 1.5675-1.5769-1.195-1.1801c0.40338-0.61394 0.68308-1.2991 0.82545-2.0182l1.6221-0.01v-2.2196l-1.6365 0.01c-0.07333-0.35153-0.17832-0.70024-0.32356-1.0437-0.14524-0.34406-0.32141-0.6644-0.52274-0.96217l1.131-1.1363-1.5833-1.5629-1.1296 1.1359c-0.61405-0.40108-1.3029-0.68093-2.0226-0.82247l0.0093-1.6185h-2.2412l0.0042 1.6312c-0.35376 0.0736-0.70537 0.17977-1.0498 0.32371-0.34442 0.14437-0.6651 0.32092-0.9635 0.52046l-1.1699-1.1582-1.5668 1.5792 1.1684 1.1567c-0.40266 0.61283-0.68308 1.298-0.82473 2.0171l-1.6588 3e-3v2.2217l1.6725-6e-3c0.073327 0.35077 0.17976 0.70243 0.32429 1.0447 0.14524 0.34448 0.32141 0.6644 0.52273 0.96066l-1.1993 1.1972 1.584 1.5601 1.1965-1.1935c0.61405 0.40346 1.3029 0.68232 2.0234 0.82331l7.19e-4 1.6989h2.2268zm0.22146-3.9957c-1.7889 0.7502-3.8576-0.0928-4.6097-1.8744-0.75211-1.7832 0.090598-3.8463 1.8803-4.596 1.7882-0.74936 3.8569 0.0929 4.609 1.8744 0.75211 1.7816-0.0906 3.8461-1.8795 4.596z" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     <circle transform="translate(11,10)" cx="5" cy="5" r="5"/>
+     <path d="m17 22v-1.7134c0.35233-0.0705 0.70393-0.17838 1.0476-0.32133 0.34442-0.14465 0.66582-0.32133 0.96638-0.52145l1.1943 1.18 1.5675-1.5769-1.195-1.1801c0.40338-0.61394 0.68308-1.2991 0.82545-2.0182l1.6221-0.01v-2.2196l-1.6365 0.01c-0.07333-0.35153-0.17832-0.70024-0.32356-1.0437-0.14524-0.34406-0.32141-0.6644-0.52274-0.96217l1.131-1.1363-1.5833-1.5629-1.1296 1.1359c-0.61405-0.40108-1.3029-0.68093-2.0226-0.82247l0.0093-1.6185h-2.2412l0.0042 1.6312c-0.35376 0.0736-0.70537 0.17977-1.0498 0.32371-0.34442 0.14437-0.6651 0.32092-0.9635 0.52046l-1.1699-1.1582-1.5668 1.5792 1.1684 1.1567c-0.40266 0.61283-0.68308 1.298-0.82473 2.0171l-1.6588 3e-3v2.2217l1.6725-6e-3c0.07333 0.35077 0.17976 0.70243 0.32428 1.0447 0.14524 0.34448 0.32141 0.6644 0.52273 0.96066l-1.1993 1.1972 1.584 1.5601 1.1965-1.1935c0.61405 0.40346 1.3029 0.68232 2.0234 0.82331l7.19e-4 1.6989h2.2268zm0.22146-3.9957c-1.7889 0.7502-3.8576-0.0928-4.6097-1.8744-0.75211-1.7832 0.0906-3.8463 1.8803-4.596 1.7882-0.74936 3.8569 0.0929 4.609 1.8744 0.75211 1.7816-0.0906 3.8461-1.8795 4.596z" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+    </g>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(550,190)" display="block" data-element-id="Task_InitChat">
+   <g class="djs-visual">
+    <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+    <text class="djs-label" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="13.7778" y="35.200001">Initialize encrypted</tspan><tspan x="35.555599" y="54.400002">chat session</tspan></text>
+    <g fill="#fff">
+     <circle transform="translate(6,6)" cx="5" cy="5" r="5"/>
+     <path d="m12 18v-1.7134c0.35233-0.0705 0.70393-0.17838 1.0476-0.32133 0.34442-0.14465 0.66582-0.32133 0.96638-0.52145l1.1943 1.18 1.5675-1.5769-1.195-1.1801c0.40338-0.61394 0.68308-1.2991 0.82545-2.0182l1.6221-0.01v-2.2196l-1.6365 0.01c-0.07333-0.35153-0.17832-0.70024-0.32356-1.0437-0.14524-0.34406-0.32141-0.6644-0.52274-0.96217l1.131-1.1363-1.5833-1.5629-1.1296 1.1359c-0.61405-0.40108-1.3029-0.68093-2.0226-0.82247l0.0093-1.6185h-2.2412l0.0042 1.6312c-0.35376 0.0736-0.70537 0.17977-1.0498 0.32371-0.34442 0.14437-0.6651 0.32092-0.9635 0.52046l-1.1699-1.1582-1.5668 1.5792 1.1684 1.1567c-0.40266 0.61283-0.68308 1.298-0.82473 2.0171l-1.6588 3e-3v2.2217l1.6725-6e-3c0.073327 0.35077 0.17976 0.70243 0.32429 1.0447 0.14524 0.34448 0.32141 0.6644 0.52273 0.96066l-1.1993 1.1972 1.584 1.5601 1.1965-1.1935c0.61405 0.40346 1.3029 0.68232 2.0234 0.82331l7.19e-4 1.6989h2.2268zm0.22146-3.9957c-1.7889 0.7502-3.8576-0.0928-4.6097-1.8744-0.75211-1.7832 0.090598-3.8463 1.8803-4.596 1.7882-0.74936 3.8569 0.0929 4.609 1.8744 0.75211 1.7816-0.0906 3.8461-1.8795 4.596z" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     <circle transform="translate(11,10)" cx="5" cy="5" r="5"/>
+     <path d="m17 22v-1.7134c0.35233-0.0705 0.70393-0.17838 1.0476-0.32133 0.34442-0.14465 0.66582-0.32133 0.96638-0.52145l1.1943 1.18 1.5675-1.5769-1.195-1.1801c0.40338-0.61394 0.68308-1.2991 0.82545-2.0182l1.6221-0.01v-2.2196l-1.6365 0.01c-0.07333-0.35153-0.17832-0.70024-0.32356-1.0437-0.14524-0.34406-0.32141-0.6644-0.52274-0.96217l1.131-1.1363-1.5833-1.5629-1.1296 1.1359c-0.61405-0.40108-1.3029-0.68093-2.0226-0.82247l0.0093-1.6185h-2.2412l0.0042 1.6312c-0.35376 0.0736-0.70537 0.17977-1.0498 0.32371-0.34442 0.14437-0.6651 0.32092-0.9635 0.52046l-1.1699-1.1582-1.5668 1.5792 1.1684 1.1567c-0.40266 0.61283-0.68308 1.298-0.82473 2.0171l-1.6588 3e-3v2.2217l1.6725-6e-3c0.07333 0.35077 0.17976 0.70243 0.32428 1.0447 0.14524 0.34448 0.32141 0.6644 0.52273 0.96066l-1.1993 1.1972 1.584 1.5601 1.1965-1.1935c0.61405 0.40346 1.3029 0.68232 2.0234 0.82331l7.19e-4 1.6989h2.2268zm0.22146-3.9957c-1.7889 0.7502-3.8576-0.0928-4.6097-1.8744-0.75211-1.7832 0.0906-3.8463 1.8803-4.596 1.7882-0.74936 3.8569 0.0929 4.609 1.8744 0.75211 1.7816-0.0906 3.8461-1.8795 4.596z" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+    </g>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(745,205)" display="block" data-element-id="Gateway_MergeSession">
+   <g class="djs-visual" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="25 0 50 25 25 50 0 25" fill="#fff" fill-opacity=".95" stroke-width="2px"/>
+    <path d="m16 15 7.4286 9.7143-7.4286 9.7143h3.4286l5.7143-7.4642 5.7143 7.4642h3.4286l-7.4286-9.7143 7.4286-9.7143h-3.4286l-5.7143 7.4642-5.7143-7.4642z" fill="#22242a" stroke-width="1px"/>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="72.73" height="72.73" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="2" y="2" width="46" height="46" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(734,262)" display="block" data-element-id="Gateway_MergeSession_label">
+   <g class="djs-visual">
+    <text class="djs-label" x="-9.8148909" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="-9.8148909" y="14.4">Request Video</tspan><tspan x="-9.8148909" y="33.599998">Call Session</tspan></text>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="104.73" height="39.27" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="-5" y="-5" width="82" height="37" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(830,190)" display="block" data-element-id="Task_InitVideo">
+   <g class="djs-visual">
+    <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+    <text class="djs-label" x="1.0905434" y="5.4527168" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="16.646143" y="40.652718">Initialize video call</tspan><tspan x="32.646141" y="59.852718">session (Jitsi)</tspan></text>
+    <g fill="#fff">
+     <circle transform="translate(6,6)" cx="5" cy="5" r="5"/>
+     <path d="m12 18v-1.7134c0.35233-0.0705 0.70393-0.17838 1.0476-0.32133 0.34442-0.14465 0.66582-0.32133 0.96638-0.52145l1.1943 1.18 1.5675-1.5769-1.195-1.1801c0.40338-0.61394 0.68308-1.2991 0.82545-2.0182l1.6221-0.01v-2.2196l-1.6365 0.01c-0.07333-0.35153-0.17832-0.70024-0.32356-1.0437-0.14524-0.34406-0.32141-0.6644-0.52274-0.96217l1.131-1.1363-1.5833-1.5629-1.1296 1.1359c-0.61405-0.40108-1.3029-0.68093-2.0226-0.82247l0.0093-1.6185h-2.2412l0.0042 1.6312c-0.35376 0.0736-0.70537 0.17977-1.0498 0.32371-0.34442 0.14437-0.6651 0.32092-0.9635 0.52046l-1.1699-1.1582-1.5668 1.5792 1.1684 1.1567c-0.40266 0.61283-0.68308 1.298-0.82473 2.0171l-1.6588 3e-3v2.2217l1.6725-6e-3c0.073327 0.35077 0.17976 0.70243 0.32429 1.0447 0.14524 0.34448 0.32141 0.6644 0.52273 0.96066l-1.1993 1.1972 1.584 1.5601 1.1965-1.1935c0.61405 0.40346 1.3029 0.68232 2.0234 0.82331l7.19e-4 1.6989h2.2268zm0.22146-3.9957c-1.7889 0.7502-3.8576-0.0928-4.6097-1.8744-0.75211-1.7832 0.090598-3.8463 1.8803-4.596 1.7882-0.74936 3.8569 0.0929 4.609 1.8744 0.75211 1.7816-0.0906 3.8461-1.8795 4.596z" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     <circle transform="translate(11,10)" cx="5" cy="5" r="5"/>
+     <path d="m17 22v-1.7134c0.35233-0.0705 0.70393-0.17838 1.0476-0.32133 0.34442-0.14465 0.66582-0.32133 0.96638-0.52145l1.1943 1.18 1.5675-1.5769-1.195-1.1801c0.40338-0.61394 0.68308-1.2991 0.82545-2.0182l1.6221-0.01v-2.2196l-1.6365 0.01c-0.07333-0.35153-0.17832-0.70024-0.32356-1.0437-0.14524-0.34406-0.32141-0.6644-0.52274-0.96217l1.131-1.1363-1.5833-1.5629-1.1296 1.1359c-0.61405-0.40108-1.3029-0.68093-2.0226-0.82247l0.0093-1.6185h-2.2412l0.0042 1.6312c-0.35376 0.0736-0.70537 0.17977-1.0498 0.32371-0.34442 0.14437-0.6651 0.32092-0.9635 0.52046l-1.1699-1.1582-1.5668 1.5792 1.1684 1.1567c-0.40266 0.61283-0.68308 1.298-0.82473 2.0171l-1.6588 3e-3v2.2217l1.6725-6e-3c0.07333 0.35077 0.17976 0.70243 0.32428 1.0447 0.14524 0.34448 0.32141 0.6644 0.52273 0.96066l-1.1993 1.1972 1.584 1.5601 1.1965-1.1935c0.61405 0.40346 1.3029 0.68232 2.0234 0.82331l7.19e-4 1.6989h2.2268zm0.22146-3.9957c-1.7889 0.7502-3.8576-0.0928-4.6097-1.8744-0.75211-1.7832 0.0906-3.8463 1.8803-4.596 1.7882-0.74936 3.8569 0.0929 4.609 1.8744 0.75211 1.7816-0.0906 3.8461-1.8795 4.596z" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+    </g>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(892,112)" display="block" data-element-id="Event_0ufqwqp">
+   <g class="djs-visual">
+    <circle cx="18" cy="18" r="18" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="52.36" height="52.36" fill="none" stroke-opacity="0"/>
+   <circle class="djs-outline" cx="18" cy="18" r="23" fill="none"/>
+  </g>
+ </g>
+ <g class="djs-group" transform="translate(-7.6338 -7.6338)">
+  <g class="djs-element djs-shape" transform="translate(876,155)" display="block" data-element-id="Event_0ufqwqp_label">
+   <g class="djs-visual">
+    <text class="djs-label" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="0" y="14.4">No Video Call</tspan><tspan x="0" y="33.599998">Requested</tspan></text>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="98.91" height="39.27" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="-5" y="-5" width="78" height="37" rx="4" fill="none"/>
+  </g>
+ </g>
+ <g class="djs-group">
+  <g class="djs-element djs-shape" transform="translate(1022,205)" display="block" data-element-id="Gateway_1rtmwzg">
+   <g class="djs-visual" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="25 0 50 25 25 50 0 25" fill="#fff" fill-opacity=".95" stroke-width="2px"/>
+    <path d="m23 10v12.5h-12.5v5h12.5v12.5h5v-12.5h12.5v-5h-12.5v-12.5z" fill="#22242a" stroke-width="1px"/>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="72.73" height="72.73" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="2" y="2" width="46" height="46" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(1260,460)" display="block" data-element-id="Task_AdvisorJoin">
+   <g class="djs-visual">
+    <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+    <text class="djs-label" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="34.700001" y="35.200001">Advisor joins</tspan><tspan x="52.888901" y="54.400002">session</tspan></text>
+    <g stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width=".5px">
+     <path d="m15 12c0.909-0.845 1.594-2.049 1.594-3.385 0-2.554-1.805-4.622-4.357-4.622s-4.288 2.068-4.288 4.622c0 1.348 0.974 2.562 1.896 3.405-0.529 0.187-5.669 2.097-5.794 4.756v6.718h17v-6.718c0-2.298-5.528-4.595-6.051-4.776zm-8 6v5.5m11 0v-5" fill="#fff"/>
+     <path d="m15 12m2.162 1.009c0 2.447-2.158 4.431-4.821 4.431-2.665 0-4.822-1.981-4.822-4.431" fill="#fff"/>
+     <path d="m15 12m-6.9-3.8s2.251-2.358 4.274-1.177c2.024 1.181 4.221 1.537 4.124 0.965-0.098-0.57-0.117-3.791-4.191-4.136-3.575 1e-3 -4.208 3.367-4.207 4.348z" fill="#22242a"/>
+    </g>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(1260,760)" display="block" data-element-id="Task_AdviseeJoin">
+   <g class="djs-visual">
+    <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+    <text class="djs-label" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="32.922199" y="35.200001">Advisee joins</tspan><tspan x="52.888901" y="54.400002">session</tspan></text>
+    <g stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width=".5px">
+     <path d="m15 12c0.909-0.845 1.594-2.049 1.594-3.385 0-2.554-1.805-4.622-4.357-4.622s-4.288 2.068-4.288 4.622c0 1.348 0.974 2.562 1.896 3.405-0.529 0.187-5.669 2.097-5.794 4.756v6.718h17v-6.718c0-2.298-5.528-4.595-6.051-4.776zm-8 6v5.5m11 0v-5" fill="#fff"/>
+     <path d="m15 12m2.162 1.009c0 2.447-2.158 4.431-4.821 4.431-2.665 0-4.822-1.981-4.822-4.431" fill="#fff"/>
+     <path d="m15 12m-6.9-3.8s2.251-2.358 4.274-1.177c2.024 1.181 4.221 1.537 4.124 0.965-0.098-0.57-0.117-3.791-4.191-4.136-3.575 1e-3 -4.208 3.367-4.207 4.348z" fill="#22242a"/>
+    </g>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(1100,760)" display="block" data-element-id="Activity_17d8vpv">
+   <g class="djs-visual">
+    <rect width="100" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+    <text class="djs-label" transform="translate(13.087 -9.8149)" display="inline" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" style="inline-size:90.0026;white-space:pre" lineHeight="1.2" xml:space="preserve"><tspan x="0" y="35.200001">Send Join </tspan><tspan x="0" y="55.2">Link to </tspan><tspan x="0" y="75.2">Advisor</tspan></text>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="100" height="80" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="-5" y="-5" width="110" height="90" rx="14" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(1100,460)" display="block" data-element-id="Activity_11afva9">
+   <g class="djs-visual">
+    <rect width="100" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+    <text class="djs-label" transform="translate(14.177 -13.087)" display="inline" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" style="inline-size:90.0026;white-space:pre" lineHeight="1.2" xml:space="preserve"><tspan x="0" y="35.200001">Send Join </tspan><tspan x="0" y="55.2">Link to </tspan><tspan x="0" y="75.2">Advisor</tspan></text>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="100" height="80" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="-5" y="-5" width="110" height="90" rx="14" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(1610,465)" display="block" data-element-id="Task_ProvideAdvice">
+   <g class="djs-visual">
+    <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+    <text class="djs-label" transform="translate(27.264 -10.905)" display="inline" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" style="inline-size:147.889;white-space:pre" lineHeight="1.2" xml:space="preserve"><tspan x="0" y="35.200001">Advisor provides </tspan><tspan x="0" y="55.2">consultation &amp; </tspan><tspan x="0" y="75.2">guidance</tspan></text>
+    <g stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width=".5px">
+     <path d="m15 12c0.909-0.845 1.594-2.049 1.594-3.385 0-2.554-1.805-4.622-4.357-4.622s-4.288 2.068-4.288 4.622c0 1.348 0.974 2.562 1.896 3.405-0.529 0.187-5.669 2.097-5.794 4.756v6.718h17v-6.718c0-2.298-5.528-4.595-6.051-4.776zm-8 6v5.5m11 0v-5" fill="#fff"/>
+     <path d="m15 12m2.162 1.009c0 2.447-2.158 4.431-4.821 4.431-2.665 0-4.822-1.981-4.822-4.431" fill="#fff"/>
+     <path d="m15 12m-6.9-3.8s2.251-2.358 4.274-1.177c2.024 1.181 4.221 1.537 4.124 0.965-0.098-0.57-0.117-3.791-4.191-4.136-3.575 1e-3 -4.208 3.367-4.207 4.348z" fill="#22242a"/>
+    </g>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(1485,480)" display="block" data-element-id="Gateway_0ufwv1z">
+   <g class="djs-visual" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="25 0 50 25 25 50 0 25" fill="#fff" fill-opacity=".95" stroke-width="2px"/>
+    <path d="m23 10v12.5h-12.5v5h12.5v12.5h5v-12.5h12.5v-5h-12.5v-12.5z" fill="#22242a" stroke-width="1px"/>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="72.73" height="72.73" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="2" y="2" width="46" height="46" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(1880,760)" display="block" data-element-id="Activity_1wkulgf">
+   <g class="djs-visual">
+    <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+    <text class="djs-label" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="17.7778" y="35.200001">Share files during</tspan><tspan x="10.2222" y="54.400002">session (encrypted)</tspan></text>
+    <g stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width=".5px">
+     <path d="m15 12c0.909-0.845 1.594-2.049 1.594-3.385 0-2.554-1.805-4.622-4.357-4.622s-4.288 2.068-4.288 4.622c0 1.348 0.974 2.562 1.896 3.405-0.529 0.187-5.669 2.097-5.794 4.756v6.718h17v-6.718c0-2.298-5.528-4.595-6.051-4.776zm-8 6v5.5m11 0v-5" fill="#fff"/>
+     <path d="m15 12m2.162 1.009c0 2.447-2.158 4.431-4.821 4.431-2.665 0-4.822-1.981-4.822-4.431" fill="#fff"/>
+     <path d="m15 12m-6.9-3.8s2.251-2.358 4.274-1.177c2.024 1.181 4.221 1.537 4.124 0.965-0.098-0.57-0.117-3.791-4.191-4.136-3.575 1e-3 -4.208 3.367-4.207 4.348z" fill="#22242a"/>
+    </g>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(1795,480)" display="block" data-element-id="Gateway_0m3ca0y">
+   <g class="djs-visual" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="25 0 50 25 25 50 0 25" fill="#fff" fill-opacity=".95" stroke-width="2px"/>
+    <path d="m23 10v12.5h-12.5v5h12.5v12.5h5v-12.5h12.5v-5h-12.5v-12.5z" fill="#22242a" stroke-width="1px"/>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="72.73" height="72.73" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="2" y="2" width="46" height="46" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(1880,465)" display="block" data-element-id="Task_ShareFiles">
+   <g class="djs-visual">
+    <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+    <text class="djs-label" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="17.7778" y="35.200001">Share files during</tspan><tspan x="10.2222" y="54.400002">session (encrypted)</tspan></text>
+    <g stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width=".5px">
+     <path d="m15 12c0.909-0.845 1.594-2.049 1.594-3.385 0-2.554-1.805-4.622-4.357-4.622s-4.288 2.068-4.288 4.622c0 1.348 0.974 2.562 1.896 3.405-0.529 0.187-5.669 2.097-5.794 4.756v6.718h17v-6.718c0-2.298-5.528-4.595-6.051-4.776zm-8 6v5.5m11 0v-5" fill="#fff"/>
+     <path d="m15 12m2.162 1.009c0 2.447-2.158 4.431-4.821 4.431-2.665 0-4.822-1.981-4.822-4.431" fill="#fff"/>
+     <path d="m15 12m-6.9-3.8s2.251-2.358 4.274-1.177c2.024 1.181 4.221 1.537 4.124 0.965-0.098-0.57-0.117-3.791-4.191-4.136-3.575 1e-3 -4.208 3.367-4.207 4.348z" fill="#22242a"/>
+    </g>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(2180,190)" display="block" data-element-id="Task_RecordSummary">
+   <g class="djs-visual">
+    <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+    <text class="djs-label" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="24.888901" y="35.200001">Record session</tspan><tspan x="8.4443998" y="54.400002">summary &amp; duration</tspan></text>
+    <g fill="#fff">
+     <circle transform="translate(6,6)" cx="5" cy="5" r="5"/>
+     <path d="m12 18v-1.7134c0.35233-0.0705 0.70393-0.17838 1.0476-0.32133 0.34442-0.14465 0.66582-0.32133 0.96638-0.52145l1.1943 1.18 1.5675-1.5769-1.195-1.1801c0.40338-0.61394 0.68308-1.2991 0.82545-2.0182l1.6221-0.01v-2.2196l-1.6365 0.01c-0.07333-0.35153-0.17832-0.70024-0.32356-1.0437-0.14524-0.34406-0.32141-0.6644-0.52274-0.96217l1.131-1.1363-1.5833-1.5629-1.1296 1.1359c-0.61405-0.40108-1.3029-0.68093-2.0226-0.82247l0.0093-1.6185h-2.2412l0.0042 1.6312c-0.35376 0.0736-0.70537 0.17977-1.0498 0.32371-0.34442 0.14437-0.6651 0.32092-0.9635 0.52046l-1.1699-1.1582-1.5668 1.5792 1.1684 1.1567c-0.40266 0.61283-0.68308 1.298-0.82473 2.0171l-1.6588 3e-3v2.2217l1.6725-6e-3c0.073327 0.35077 0.17976 0.70243 0.32429 1.0447 0.14524 0.34448 0.32141 0.6644 0.52273 0.96066l-1.1993 1.1972 1.584 1.5601 1.1965-1.1935c0.61405 0.40346 1.3029 0.68232 2.0234 0.82331l7.19e-4 1.6989h2.2268zm0.22146-3.9957c-1.7889 0.7502-3.8576-0.0928-4.6097-1.8744-0.75211-1.7832 0.090598-3.8463 1.8803-4.596 1.7882-0.74936 3.8569 0.0929 4.609 1.8744 0.75211 1.7816-0.0906 3.8461-1.8795 4.596z" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     <circle transform="translate(11,10)" cx="5" cy="5" r="5"/>
+     <path d="m17 22v-1.7134c0.35233-0.0705 0.70393-0.17838 1.0476-0.32133 0.34442-0.14465 0.66582-0.32133 0.96638-0.52145l1.1943 1.18 1.5675-1.5769-1.195-1.1801c0.40338-0.61394 0.68308-1.2991 0.82545-2.0182l1.6221-0.01v-2.2196l-1.6365 0.01c-0.07333-0.35153-0.17832-0.70024-0.32356-1.0437-0.14524-0.34406-0.32141-0.6644-0.52274-0.96217l1.131-1.1363-1.5833-1.5629-1.1296 1.1359c-0.61405-0.40108-1.3029-0.68093-2.0226-0.82247l0.0093-1.6185h-2.2412l0.0042 1.6312c-0.35376 0.0736-0.70537 0.17977-1.0498 0.32371-0.34442 0.14437-0.6651 0.32092-0.9635 0.52046l-1.1699-1.1582-1.5668 1.5792 1.1684 1.1567c-0.40266 0.61283-0.68308 1.298-0.82473 2.0171l-1.6588 3e-3v2.2217l1.6725-6e-3c0.07333 0.35077 0.17976 0.70243 0.32428 1.0447 0.14524 0.34448 0.32141 0.6644 0.52273 0.96066l-1.1993 1.1972 1.584 1.5601 1.1965-1.1935c0.61405 0.40346 1.3029 0.68232 2.0234 0.82331l7.19e-4 1.6989h2.2268zm0.22146-3.9957c-1.7889 0.7502-3.8576-0.0928-4.6097-1.8744-0.75211-1.7832 0.0906-3.8463 1.8803-4.596 1.7882-0.74936 3.8569 0.0929 4.609 1.8744 0.75211 1.7816-0.0906 3.8461-1.8795 4.596z" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+    </g>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(2440,760)" display="block" data-element-id="Task_RateAdvisor">
+   <g class="djs-visual">
+    <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+    <text class="djs-label" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="34.888901" y="35.200001">Rate advisor</tspan><tspan x="43.555599" y="54.400002">(1-5 stars)</tspan></text>
+    <g stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width=".5px">
+     <path d="m15 12c0.909-0.845 1.594-2.049 1.594-3.385 0-2.554-1.805-4.622-4.357-4.622s-4.288 2.068-4.288 4.622c0 1.348 0.974 2.562 1.896 3.405-0.529 0.187-5.669 2.097-5.794 4.756v6.718h17v-6.718c0-2.298-5.528-4.595-6.051-4.776zm-8 6v5.5m11 0v-5" fill="#fff"/>
+     <path d="m15 12m2.162 1.009c0 2.447-2.158 4.431-4.821 4.431-2.665 0-4.822-1.981-4.822-4.431" fill="#fff"/>
+     <path d="m15 12m-6.9-3.8s2.251-2.358 4.274-1.177c2.024 1.181 4.221 1.537 4.124 0.965-0.098-0.57-0.117-3.791-4.191-4.136-3.575 1e-3 -4.208 3.367-4.207 4.348z" fill="#22242a"/>
+    </g>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(2180,760)" display="block" data-element-id="Task_EndSession">
+   <g class="djs-visual">
+    <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+    <text class="djs-label" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="20.888901" y="35.200001">End consultation</tspan><tspan x="52.888901" y="54.400002">session</tspan></text>
+    <g stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width=".5px">
+     <path d="m15 12c0.909-0.845 1.594-2.049 1.594-3.385 0-2.554-1.805-4.622-4.357-4.622s-4.288 2.068-4.288 4.622c0 1.348 0.974 2.562 1.896 3.405-0.529 0.187-5.669 2.097-5.794 4.756v6.718h17v-6.718c0-2.298-5.528-4.595-6.051-4.776zm-8 6v5.5m11 0v-5" fill="#fff"/>
+     <path d="m15 12m2.162 1.009c0 2.447-2.158 4.431-4.821 4.431-2.665 0-4.822-1.981-4.822-4.431" fill="#fff"/>
+     <path d="m15 12m-6.9-3.8s2.251-2.358 4.274-1.177c2.024 1.181 4.221 1.537 4.124 0.965-0.098-0.57-0.117-3.791-4.191-4.136-3.575 1e-3 -4.208 3.367-4.207 4.348z" fill="#22242a"/>
+    </g>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(2095,775)" display="block" data-element-id="Gateway_1prdiwz">
+   <g class="djs-visual" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="25 0 50 25 25 50 0 25" fill="#fff" fill-opacity=".95" stroke-width="2px"/>
+    <path d="m23 10v12.5h-12.5v5h12.5v12.5h5v-12.5h12.5v-5h-12.5v-12.5z" fill="#22242a" stroke-width="1px"/>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="72.73" height="72.73" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="2" y="2" width="46" height="46" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(2650,760)" display="block" data-element-id="Task_ProvideFeedback">
+   <g class="djs-visual">
+    <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+    <text class="djs-label" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="27.111099" y="35.200001">Provide written</tspan><tspan x="12" y="54.400002">feedback (optional)</tspan></text>
+    <g stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width=".5px">
+     <path d="m15 12c0.909-0.845 1.594-2.049 1.594-3.385 0-2.554-1.805-4.622-4.357-4.622s-4.288 2.068-4.288 4.622c0 1.348 0.974 2.562 1.896 3.405-0.529 0.187-5.669 2.097-5.794 4.756v6.718h17v-6.718c0-2.298-5.528-4.595-6.051-4.776zm-8 6v5.5m11 0v-5" fill="#fff"/>
+     <path d="m15 12m2.162 1.009c0 2.447-2.158 4.431-4.821 4.431-2.665 0-4.822-1.981-4.822-4.431" fill="#fff"/>
+     <path d="m15 12m-6.9-3.8s2.251-2.358 4.274-1.177c2.024 1.181 4.221 1.537 4.124 0.965-0.098-0.57-0.117-3.791-4.191-4.136-3.575 1e-3 -4.208 3.367-4.207 4.348z" fill="#22242a"/>
+    </g>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(2862,212)" display="block" data-element-id="EndEvent_Complete">
+   <g class="djs-visual">
+    <circle cx="18" cy="18" r="18" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="4px"/>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="52.36" height="52.36" fill="none" stroke-opacity="0"/>
+   <circle class="djs-outline" cx="18" cy="18" r="24" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(2849,253)" display="block" data-element-id="EndEvent_Complete_label">
+   <g class="djs-visual">
+    <text class="djs-label" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="0" y="14.4">Consultation</tspan><tspan x="0" y="33.599998">completed</tspan></text>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="90.18" height="39.27" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="-5" y="-5" width="72" height="37" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-shape" transform="translate(2650,190)" display="block" data-element-id="Task_UpdateStatus">
+   <g class="djs-visual">
+    <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+    <text class="djs-label" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="4" y="35.200001">Update advisor rating</tspan><tspan x="21.7778" y="54.400002">&amp; session status</tspan></text>
+    <g fill="#fff">
+     <circle transform="translate(6,6)" cx="5" cy="5" r="5"/>
+     <path d="m12 18v-1.7134c0.35233-0.0705 0.70393-0.17838 1.0476-0.32133 0.34442-0.14465 0.66582-0.32133 0.96638-0.52145l1.1943 1.18 1.5675-1.5769-1.195-1.1801c0.40338-0.61394 0.68308-1.2991 0.82545-2.0182l1.6221-0.01v-2.2196l-1.6365 0.01c-0.07333-0.35153-0.17832-0.70024-0.32356-1.0437-0.14524-0.34406-0.32141-0.6644-0.52274-0.96217l1.131-1.1363-1.5833-1.5629-1.1296 1.1359c-0.61405-0.40108-1.3029-0.68093-2.0226-0.82247l0.0093-1.6185h-2.2412l0.0042 1.6312c-0.35376 0.0736-0.70537 0.17977-1.0498 0.32371-0.34442 0.14437-0.6651 0.32092-0.9635 0.52046l-1.1699-1.1582-1.5668 1.5792 1.1684 1.1567c-0.40266 0.61283-0.68308 1.298-0.82473 2.0171l-1.6588 3e-3v2.2217l1.6725-6e-3c0.073327 0.35077 0.17976 0.70243 0.32429 1.0447 0.14524 0.34448 0.32141 0.6644 0.52273 0.96066l-1.1993 1.1972 1.584 1.5601 1.1965-1.1935c0.61405 0.40346 1.3029 0.68232 2.0234 0.82331l7.19e-4 1.6989h2.2268zm0.22146-3.9957c-1.7889 0.7502-3.8576-0.0928-4.6097-1.8744-0.75211-1.7832 0.090598-3.8463 1.8803-4.596 1.7882-0.74936 3.8569 0.0929 4.609 1.8744 0.75211 1.7816-0.0906 3.8461-1.8795 4.596z" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     <circle transform="translate(11,10)" cx="5" cy="5" r="5"/>
+     <path d="m17 22v-1.7134c0.35233-0.0705 0.70393-0.17838 1.0476-0.32133 0.34442-0.14465 0.66582-0.32133 0.96638-0.52145l1.1943 1.18 1.5675-1.5769-1.195-1.1801c0.40338-0.61394 0.68308-1.2991 0.82545-2.0182l1.6221-0.01v-2.2196l-1.6365 0.01c-0.07333-0.35153-0.17832-0.70024-0.32356-1.0437-0.14524-0.34406-0.32141-0.6644-0.52274-0.96217l1.131-1.1363-1.5833-1.5629-1.1296 1.1359c-0.61405-0.40108-1.3029-0.68093-2.0226-0.82247l0.0093-1.6185h-2.2412l0.0042 1.6312c-0.35376 0.0736-0.70537 0.17977-1.0498 0.32371-0.34442 0.14437-0.6651 0.32092-0.9635 0.52046l-1.1699-1.1582-1.5668 1.5792 1.1684 1.1567c-0.40266 0.61283-0.68308 1.298-0.82473 2.0171l-1.6588 3e-3v2.2217l1.6725-6e-3c0.07333 0.35077 0.17976 0.70243 0.32428 1.0447 0.14524 0.34448 0.32141 0.6644 0.52273 0.96066l-1.1993 1.1972 1.584 1.5601 1.1965-1.1935c0.61405 0.40346 1.3029 0.68232 2.0234 0.82331l7.19e-4 1.6989h2.2268zm0.22146-3.9957c-1.7889 0.7502-3.8576-0.0928-4.6097-1.8744-0.75211-1.7832 0.0906-3.8463 1.8803-4.596 1.7882-0.74936 3.8569 0.0929 4.609 1.8744 0.75211 1.7816-0.0906 3.8461-1.8795 4.596z" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+    </g>
+   </g>
+   <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_Start_to_Trigger">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-40uw6pkb7d6jdujmrdw88fm94" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m308 230h62" fill="none" marker-end="url(#marker-40uw6pkb7d6jdujmrdw88fm94)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m308 230h62" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="303" y="225" width="72" height="10" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_Chat_to_Merge">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-4ym130hxa2pba5sj116x9bfb8" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m710 230h35" fill="none" marker-end="url(#marker-4ym130hxa2pba5sj116x9bfb8)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m710 230h35" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="705" y="225" width="45" height="10" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_Video_to_Merge">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-9ygkz45ly9ygjg1adk0ovwag2" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m795 230h35" fill="none" marker-end="url(#marker-9ygkz45ly9ygjg1adk0ovwag2)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m795 230h35" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="790" y="225" width="45" height="10" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_Merge_to_AdvisorJoin">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-6k33a8gfes60q1bun5150f311" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m990 230h30" fill="none" marker-end="url(#marker-6k33a8gfes60q1bun5150f311)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m990 230h30" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="985" y="225" width="40" height="10" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_Rate_to_Feedback">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-7vrsj2lb5ray07q1e3filbiob" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m2600 800h50" fill="none" marker-end="url(#marker-7vrsj2lb5ray07q1e3filbiob)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m2600 800h50" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="2595" y="795" width="60" height="10" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_Feedback_to_Update">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-7hbdjah63wx6k3sdfz53pcnvo" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m2730 760v-490" fill="none" marker-end="url(#marker-7hbdjah63wx6k3sdfz53pcnvo)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m2730 760v-490" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="2725" y="265" width="10" height="500" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_Update_to_End">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-342j3mz4wf37k1sur9ibwgu54" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m2810 230h52" fill="none" marker-end="url(#marker-342j3mz4wf37k1sur9ibwgu54)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m2810 230h52" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="2805" y="225" width="62" height="10" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_1nitiao">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-1t4n0de40wpt3fksya8sz6xex" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m892 130h-117c-2.5 0-5 2.5-5 5v70" fill="none" marker-end="url(#marker-1t4n0de40wpt3fksya8sz6xex)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m892 130h-122v75" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="765" y="125" width="132" height="85" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_0algwf5">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-ad4azfu5olsav1qf5dswe0gq8" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m1420 505h65" fill="none" marker-end="url(#marker-ad4azfu5olsav1qf5dswe0gq8)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m1420 505h65" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="1415" y="500" width="75" height="10" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_0kacl9h">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-2yqs775kgbzofc7eub8j2wmta" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m1072 230h73c2.5 0 5 2.5 5 5v225" fill="none" marker-end="url(#marker-2yqs775kgbzofc7eub8j2wmta)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m1072 230h78v230" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="1067" y="225" width="88" height="240" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_1pnvjva">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-525wr6mrpavrvg9x0jfa2vd94" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m1047 255v540c0 2.5 2.5 5 5 5h48" fill="none" marker-end="url(#marker-525wr6mrpavrvg9x0jfa2vd94)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m1047 255v545h53" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="1042" y="250" width="63" height="555" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_10um7ty">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-77j2woqm11vo1pm24h9dj0zam" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m1200 500h60" fill="none" marker-end="url(#marker-77j2woqm11vo1pm24h9dj0zam)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m1200 500h60" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="1195" y="495" width="70" height="10" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_08loxhj">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-253atrlkyas42afkdr7bwyvd7" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m1200 800h60" fill="none" marker-end="url(#marker-253atrlkyas42afkdr7bwyvd7)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m1200 800h60" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="1195" y="795" width="70" height="10" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_1ateo4q">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-bwapotecaz6z43fsqirkavqgc" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m1340 540v220" fill="none" marker-end="url(#marker-bwapotecaz6z43fsqirkavqgc)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m1340 540v220" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="1335" y="535" width="10" height="230" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_1qki29x">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-7oty30p5nrx4ufyc8tbb98u76" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m1535 505h75" fill="none" marker-end="url(#marker-7oty30p5nrx4ufyc8tbb98u76)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m1535 505h75" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="1530" y="500" width="85" height="10" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_0kzdtin">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-agmwodby0ror79rialcq1ecq5" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m1420 800h85c2.5 0 5-2.5 5-5v-265" fill="none" marker-end="url(#marker-agmwodby0ror79rialcq1ecq5)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m1420 800h90v-270" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="1415" y="525" width="100" height="280" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_1hrzqhp">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-3uz63slsq685x2yb6e6p067v9" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m1770 505h25" fill="none" marker-end="url(#marker-3uz63slsq685x2yb6e6p067v9)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m1770 505h25" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="1765" y="500" width="35" height="10" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_065yg03">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-dh8k0lpnn89d6x45rzauartx8" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m1820 530v265c0 2.5 2.5 5 5 5h55" fill="none" marker-end="url(#marker-dh8k0lpnn89d6x45rzauartx8)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m1820 530v270h60" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="1815" y="525" width="70" height="280" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_1qykong">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-9u9v6h5nchcx7a29k8cqgcx0u" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m1845 505h35" fill="none" marker-end="url(#marker-9u9v6h5nchcx7a29k8cqgcx0u)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m1845 505h35" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="1840" y="500" width="45" height="10" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_18bwlju">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-3jw8vsd890ybt4ytcuwnkl38r" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m2040 800h55" fill="none" marker-end="url(#marker-3jw8vsd890ybt4ytcuwnkl38r)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m2040 800h55" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="2035" y="795" width="65" height="10" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_128mz3e">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-4w2okscz2lbsuw1ay82lp7osm" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m2040 505h75c2.5 0 5 2.5 5 5v265" fill="none" marker-end="url(#marker-4w2okscz2lbsuw1ay82lp7osm)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m2040 505h80v270" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="2035" y="500" width="90" height="280" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_0ccvdh4">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-268oa7nlfj67hz44e6eda5ape" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m2145 800h35" fill="none" marker-end="url(#marker-268oa7nlfj67hz44e6eda5ape)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m2145 800h35" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="2140" y="795" width="45" height="10" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_1ltwgfw">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-25xt49763pz187c0zs876jncm" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m2260 760v-490" fill="none" marker-end="url(#marker-25xt49763pz187c0zs876jncm)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m2260 760v-490" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="2255" y="265" width="10" height="500" rx="4" fill="none"/>
+  </g>
+  <g class="djs-element djs-connection" display="block" data-element-id="Flow_129fc9u">
+   <g class="djs-visual">
+    <defs>
+     <marker id="marker-04i1h1lt7tl6k0abmkkqjkvf2" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+      <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </marker>
+    </defs>
+    <path d="m2340 230h45c2.5 0 5 2.5 5 5v560c0 2.5 2.5 5 5 5h45" fill="none" marker-end="url(#marker-04i1h1lt7tl6k0abmkkqjkvf2)" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+   </g>
+   <path class="djs-hit djs-hit-stroke" d="m2340 230h50v570h50" fill="none" stroke-opacity="0"/>
+   <rect class="djs-outline" x="2335" y="225" width="110" height="580" rx="4" fill="none"/>
+  </g>
+ </g>
+</svg>
