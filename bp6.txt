@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" id="Definitions_CF06" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.13.1">
   <bpmn:collaboration id="Collaboration_CF06">
-    <bpmn:participant id="Participant_CF06" name="CF-06: Consultation Session — Advisory Platform" processRef="Process_CF06" />
+    <bpmn:participant id="Participant_CF06" name="CF-06: Consultation Session, Advisory Platform" processRef="Process_CF06" />
   </bpmn:collaboration>
   <bpmn:process id="Process_CF06" isExecutable="false">
     <bpmn:laneSet id="LaneSet_CF06">

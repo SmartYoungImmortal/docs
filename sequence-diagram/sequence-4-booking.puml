@@ -1,0 +1,83 @@
+@startuml
+title CF-04: Appointment Booking
+
+autonumber
+actor Advisor
+actor Advisee
+participant "Frontend UI" as UI
+participant "Backend System" as Sys
+database "Database" as DB
+participant "Payment Gateway" as PG
+participant "Google Calendar" as ExternalCal
+
+Advisor -> UI: Wants to open time slots
+activate UI
+Advisor -> UI: Set available time slots
+UI -> Sys: Publish time slots
+activate Sys
+Sys -> DB: Save available slots
+activate DB
+DB --> Sys: Confirmed
+deactivate DB
+Sys --> UI: Time slots published
+deactivate Sys
+
+Advisee -> UI: View real-time availability
+UI -> Sys: Fetch available slots
+activate Sys
+Sys -> DB: Query slots
+activate DB
+DB --> Sys: Return slots
+deactivate DB
+Sys --> UI: Display slots
+deactivate Sys
+
+Advisee -> UI: Select preferred time slot
+UI -> Sys: Attempt to reserve selected slot
+activate Sys
+Sys -> DB: Check if slot still available
+activate DB
+DB --> Sys: Availability Status
+deactivate DB
+
+alt Slot NOT Available
+    Sys --> UI: Notify: Slot no longer available
+    UI --> Advisee: Prompt to reselect
+else Slot Available
+    Sys --> UI: Slot available, Request Payment
+    UI --> Advisee: Prompt for payment
+    Advisee -> UI: Submit Payment Details
+    UI -> PG: Process Payment
+    activate PG
+    PG --> UI: Payment Success
+    deactivate PG
+    
+    UI -> Sys: Confirm payment, Lock slot
+    Sys -> DB: Lock time slot & create booking
+    activate DB
+    DB --> Sys: Booking created
+    deactivate DB
+    Sys --> UI: Booking details for review
+    UI --> Advisee: Review and confirm booking details
+    Advisee -> UI: Confirms
+    
+    UI -> Sys: Finalize Confirmation
+    
+    par Parallel Post-Booking Actions
+        Sys -> ExternalCal: Sync with external calendar
+        activate ExternalCal
+        ExternalCal --> Sys: Synced
+        deactivate ExternalCal
+        Sys -> Sys: Schedule session reminder notifications
+        Sys --> UI: Send confirmation to Advisee
+        UI --> Advisee: Received confirmation notification
+        Sys --> UI: Send confirmation to Advisor
+        UI --> Advisor: Received confirmation notification
+    end
+    
+    Sys -> UI: Appointment booked successfully
+end
+deactivate Sys
+deactivate UI
+
+@enduml

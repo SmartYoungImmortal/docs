@@ -1,0 +1,62 @@
+@startuml
+title CF-08: Off-Platform Detection
+
+autonumber
+actor "User (Advisor/Advisee)" as User
+actor Admin
+participant "Chat Service" as Sys
+database "Database" as DB
+
+User -> Sys: Chat message sent in session
+activate Sys
+Sys -> Sys: Monitor chat communication patterns
+
+alt Off-platform signal NOT detected
+    Sys -> Sys: Continue normal monitoring
+else Off-platform signal detected
+    Sys -> DB: Flag message & record evidence
+    activate DB
+    DB --> Sys: Evidence saved
+    deactivate DB
+
+    Sys -> DB: Apply automatic penalty points
+    activate DB
+    DB --> Sys: Updated points
+    deactivate DB
+
+    Sys -> Sys: Reduce advisor visibility / ranking
+
+    Sys --> User: Notify user: Policy violation warning
+    Sys -> Admin: Send alert to admin for review
+end
+deactivate Sys
+
+Admin -> Sys: Review flagged case & evidence
+activate Sys
+Sys -> DB: Fetch evidence
+activate DB
+DB --> Sys: Return chat logs & metrics
+deactivate DB
+Sys -> Admin: Display evidence
+
+Admin --> Sys: Submit admin decision
+
+alt Admin Decision == Dismiss
+    Sys -> DB: Dismiss flag & restore ranking
+    activate DB
+    DB --> Sys: Restored
+    deactivate DB
+    Sys --> Admin: Flag dismissed
+else Admin Decision == Confirm
+    Admin -> Sys: Confirm violation & set severity
+    Sys -> DB: Apply final action (warning/suspension/ban)
+    activate DB
+    DB --> Sys: Action applied
+    deactivate DB
+    Sys --> User: Send final action notification
+    Sys --> Admin: Violation case resolved
+    deactivate Sys
+end
+
+
+@enduml

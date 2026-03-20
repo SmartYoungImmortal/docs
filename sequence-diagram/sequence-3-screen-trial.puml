@@ -1,0 +1,71 @@
+@startuml
+title CF-03: Screening / Trial Consultation
+
+autonumber
+actor Advisee
+actor Advisor
+participant "Frontend UI" as UI
+participant "Backend System" as Sys
+database "Database" as DB
+
+activate UI
+Advisor -> UI: Set pre-screening questions
+UI -> Sys: Submit screening questions
+activate Sys
+Sys -> DB: Save screening questions
+activate DB
+DB --> Sys: Saved
+deactivate DB
+
+
+Sys --> UI: Set Screening questions successful
+UI -> Advisee: Display questions
+Advisee -> UI: Answer screening questions
+UI -> Sys: Submit answers
+Sys -> DB: Save answers
+activate DB
+DB --> Sys: Saved
+deactivate DB
+
+Sys -> UI: Notify advisor: Answers received
+UI --> Advisor: Display advisee answers
+Advisor -> UI: Review advisee answers
+
+alt Accept == No
+    UI -> Sys: Request declined and reason
+    Sys --> UI: Notify advisee: Request declined
+    UI --> Advisee: Show "Screening declined" and reason
+else Accept == Yes
+    UI -> Sys: Notify acceptance
+    Sys --> UI: Notify advisee: Request accepted
+    UI --> Advisee: Show "Screening accepted" and next steps
+    UI --> Advisor: Show "Screening accepted" and next steps
+    Advisee -> UI: Confirm trial consultation
+    UI --> Advisor: Notify trial consultation confirmed
+    Advisor -> UI: Schedule trial consultation
+
+    UI -> Sys: Initiate trial chat session
+    Sys -> DB: Create time-limited trial session
+    activate DB
+    DB --> Sys: Session created
+    deactivate DB
+    
+    Sys -> UI: Start trial chat (time-limited)
+    UI -> Advisor: Connect Chat
+    UI -> Advisee: Connect Chat
+    
+    Sys -> Sys: Timer expires
+    Sys -> UI: End trial session & collect feedback
+    UI --> Advisee: Proceed to booking?
+    
+    Advisee -> UI: Decide
+    alt Decide == No
+        UI --> Advisee: Search for another advisor
+    else Decide == Yes
+        UI --> Advisee: Proceed to appointment booking
+    end
+end
+deactivate Sys
+deactivate UI
+
+@enduml

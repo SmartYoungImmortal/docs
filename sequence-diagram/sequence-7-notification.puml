@@ -1,0 +1,54 @@
+@startuml
+title CF-07: Notification System
+
+autonumber
+actor "User (Advisor/Advisee)" as User
+participant "Backend System" as Trigger
+participant "Notification Service" as Sys
+database "Database" as DB
+participant "Push Notification Provider" as Push
+participant "Email Provider" as Email
+
+Trigger -> Sys: Notification triggered
+activate Trigger
+activate Sys
+
+Sys -> Sys: Generate notification content & metadata
+Sys -> Sys: Determine delivery channels based on user preferences
+
+par Send Channels
+    Sys -> Push: Send push notification
+    activate Push
+    Push --> User: Deliver push
+    deactivate Push
+
+    Sys -> Email: Send email notification
+    activate Email
+    Email --> User: Deliver email
+    deactivate Email
+
+    Sys -> Sys: Send in-app notification (WebSocket/Real-time)
+end
+
+Sys -> Sys: Sync notification across devices
+Sys -> DB: Store in notification history
+activate DB
+DB --> Sys: Stored
+deactivate DB
+
+User -> Sys: User receives notification / Opens app
+Sys --> User: Display in-app notification
+
+opt User views history
+    User -> Sys: View notification history
+    Sys -> DB: Fetch history
+    activate DB
+    DB --> Sys: Return data
+    deactivate DB
+    Sys --> User: Display notification history
+end
+
+Sys --> Trigger: OK
+deactivate Sys
+deactivate Trigger
+@enduml

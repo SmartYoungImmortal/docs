@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" id="Definitions_CF04" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.12.0">
   <bpmn:collaboration id="Collaboration_CF04">
-    <bpmn:participant id="Participant_CF04" name="CF-04: Appointment Booking — Advisory Platform" processRef="Process_CF04" />
+    <bpmn:participant id="Participant_CF04" name="CF-04: Appointment Booking, Advisory Platform" processRef="Process_CF04" />
   </bpmn:collaboration>
   <bpmn:process id="Process_CF04" isExecutable="false">
     <bpmn:laneSet id="LaneSet_CF04">
@@ -273,7 +273,7 @@
       <bpmndi:BPMNShape id="Gateway_SlotAvailable_di" bpmnElement="Gateway_SlotAvailable" isMarkerVisible="true">
         <dc:Bounds x="1065" y="765" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1055" y="820" width="80" height="27" />
+          <dc:Bounds x="1025" y="820" width="50" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Task_SlotTaken_di" bpmnElement="Task_SlotTaken">
