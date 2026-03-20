@@ -1,0 +1,70 @@
+@startuml
+title CF-05: Payment Processing
+
+autonumber
+actor Advisee
+actor Advisor
+participant "Frontend UI" as UI
+participant "Backend System" as Sys
+database "Database" as DB
+participant "Payment Gateway" as PG
+
+Advisee -> UI: Initiates payment
+activate UI
+UI --> Advisee: Prompt payment details
+Advisee -> UI: Input details
+UI --> Advisee: Review & confirm payment
+Advisee -> UI: Confirm
+UI --> Sys: Process payment request
+activate Sys
+
+Sys -> PG: Process payment
+activate PG
+PG --> Sys: Payment result
+deactivate PG
+
+alt Payment Failed
+    Sys --> UI: Return payment failed
+    UI --> Advisee: Notify advisee: Payment failed
+
+else Payment Successful
+    Sys -> DB: Update payment status (Escrow)
+    activate DB
+    DB --> Sys: Updated
+    deactivate DB
+
+    Sys --> UI: Notify both parties: Payment held in escrow
+    UI --> Advisee: Receive payment held notification
+    UI --> Advisor: Receive payment held notification
+
+    Sys -> Sys: Wait for session completion timer/trigger
+
+    alt Session Cancelled
+        Sys -> PG: Process refund to advisee
+        activate PG
+        PG --> Sys: Refund successful
+        deactivate PG
+        Sys -> DB: Update status (Refunded)
+        DB --> Sys: Updated
+        Sys --> UI: Payment refunded
+        UI --> Advisee: Session refunded notification
+        UI --> Advisor: Session refunded notification
+    else Session Completed Successfully
+        Sys -> PG: Release payment to advisor
+        activate PG
+        PG --> Sys: Release successful
+        deactivate PG
+        Sys -> DB: Update status (Released)
+        DB --> Sys: Updated
+
+        Sys -> Sys: Generate invoice & sync payment state
+        Sys -> DB: Save invoice
+        DB --> Sys: Created
+        Sys --> UI: Send receipt to both parties
+        deactivate Sys
+        UI --> Advisee: View receipt
+        UI --> Advisor: View receipt
+        deactivate UI
+    end
+end
+@enduml

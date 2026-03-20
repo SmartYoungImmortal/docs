@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" id="Definitions_CF03" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.12.0">
   <bpmn:collaboration id="Collaboration_CF03">
-    <bpmn:participant id="Participant_CF03" name="CF-03: Screening / Trial Consultation — Advisory Platform" processRef="Process_CF03" />
+    <bpmn:participant id="Participant_CF03" name="CF-03: Screening / Trial Consultation, Advisory Platform" processRef="Process_CF03" />
   </bpmn:collaboration>
   <bpmn:process id="Process_CF03" isExecutable="false">
     <bpmn:laneSet id="LaneSet_CF03">
@@ -95,8 +95,8 @@
     <bpmn:sequenceFlow id="Flow_Initiate_to_Chat" sourceRef="Task_InitiateTrial" targetRef="Task_StartTrialChat" />
     <bpmn:sequenceFlow id="Flow_Chat_to_End" sourceRef="Task_StartTrialChat" targetRef="Task_EndTrial" />
     <bpmn:sequenceFlow id="Flow_EndTrial_to_Decide" sourceRef="Task_EndTrial" targetRef="Gateway_AdviseeDecide" />
-    <bpmn:sequenceFlow id="Flow_Decide_Yes" name="Yes — Proceed" sourceRef="Gateway_AdviseeDecide" targetRef="Task_ProceedBooking" />
-    <bpmn:sequenceFlow id="Flow_Decide_No" name="No — Search &#10;another" sourceRef="Gateway_AdviseeDecide" targetRef="EndEvent_SearchAnother" />
+    <bpmn:sequenceFlow id="Flow_Decide_Yes" name="Yes, Proceed" sourceRef="Gateway_AdviseeDecide" targetRef="Task_ProceedBooking" />
+    <bpmn:sequenceFlow id="Flow_Decide_No" name="No, Search&#10;another" sourceRef="Gateway_AdviseeDecide" targetRef="EndEvent_SearchAnother" />
     <bpmn:sequenceFlow id="Flow_Proceed_to_End" sourceRef="Task_ProceedBooking" targetRef="EndEvent_Proceed" />
     <bpmn:endEvent id="EndEvent_Declined" name="Screening&#10;declined">
       <bpmn:incoming>Flow_Decline_to_End</bpmn:incoming>
@@ -130,7 +130,7 @@
         <di:waypoint x="1975" y="450" />
         <di:waypoint x="2102" y="450" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2006" y="416" width="67" height="27" />
+          <dc:Bounds x="2012" y="416" width="56" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_Decide_Yes_di" bpmnElement="Flow_Decide_Yes">
@@ -139,7 +139,7 @@
         <di:waypoint x="1975" y="830" />
         <di:waypoint x="2090" y="830" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1992" y="723" width="76" height="14" />
+          <dc:Bounds x="1998" y="723" width="66" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_EndTrial_to_Decide_di" bpmnElement="Flow_EndTrial_to_Decide">
@@ -172,14 +172,11 @@
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_Accept_Yes_di" bpmnElement="Flow_Accept_Yes">
-        <di:waypoint x="1090" y="255" />
-        <di:waypoint x="1090" y="305" />
-        <di:waypoint x="1095" y="310" />
-        <di:waypoint x="1325" y="310" />
-        <di:waypoint x="1370" y="315" />
+        <di:waypoint x="1115" y="230" />
+        <di:waypoint x="1375" y="230" />
         <di:waypoint x="1370" y="785" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1381" y="290" width="18" height="14" />
+          <dc:Bounds x="1146" y="203" width="18" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_Review_to_GW_di" bpmnElement="Flow_Review_to_GW">

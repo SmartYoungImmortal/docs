@@ -1,0 +1,78 @@
+@startuml
+title CF-06: Consultation Session
+
+autonumber
+actor Advisee
+actor Advisor
+participant "Frontend UI" as UI
+participant "Backend System" as Sys
+database "Database" as DB
+participant "Jitsi Meet" as Video
+
+Sys -> Sys: Scheduled session time reached
+activate Sys
+Sys -> UI: Trigger session start & send join links
+activate UI
+UI -> Advisee: Display join link
+UI -> Advisor: Display join link
+Sys -> DB: Update session status (Active)
+activate DB
+DB --> Sys: Updated
+deactivate DB
+
+alt Video Call Session
+    Sys -> Video: Initialize video call session (Jitsi)
+    activate Video
+    Video --> Sys: Video room created
+end
+
+Advisee -> UI: Advisee joins session
+Advisor -> UI: Advisor joins session
+UI -> Sys: Connect users to chat/video
+
+note over Advisee, Advisor: Session in progress
+par Session Activities
+    Advisor -> UI: Advisor provides consultation & guidance
+    UI --> Advisee: Receives guidance
+
+    Advisor -> UI: Share files
+    UI -> Sys: Upload
+    Sys -> DB: Save file reference
+    activate DB
+    DB --> Sys: Created
+    deactivate DB
+    Sys --> UI: Distribute file to advisee
+    UI --> Advisee: Download file
+end
+
+Advisee -> UI: End session
+UI -> Sys: Trigger end session
+Sys -> Sys: End session
+activate DB
+Sys -> DB: Update session status
+DB --> Sys: Updated
+deactivate DB
+alt Video Call Session
+    Sys -> Video: Close session
+    Video --> Sys: OK
+    deactivate Video
+end
+
+
+Sys --> UI: Prompt rating & Ffeedback
+UI -> Advisee: Rate advisor
+Advisee --> UI: Submit rating
+UI -> Advisee: Provide written feedback (optional)
+Advisee --> UI: Submit feedback
+
+UI -> Sys: Submit rating & feedback
+Sys -> DB: Update advisor rating & session status
+activate DB
+DB --> Sys: Complete
+deactivate DB
+
+Sys --> UI: Consultation completed
+deactivate Sys
+deactivate UI
+
+@enduml

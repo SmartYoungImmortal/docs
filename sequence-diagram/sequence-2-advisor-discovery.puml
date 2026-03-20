@@ -1,0 +1,53 @@
+@startuml
+title CF-02: Advisor Discovery & Matching
+
+autonumber
+actor Advisee
+participant "Frontend UI" as UI
+participant "Backend System" as Sys
+database "Database" as DB
+
+Advisee -> UI: Needs consultation
+activate UI
+
+UI --> Advisee: Display problem description form
+Advisee -> UI: Fill in problem description / consultation form
+UI -> Sys: Submit needs & problem type
+activate Sys
+
+Sys -> Sys: Analyze advisee needs & problem type
+Sys -> DB: Fetch advisors by expertise & availability
+activate DB
+DB --> Sys: Return advisor pool
+deactivate DB
+
+Sys -> Sys: Match advisors
+Sys --> UI: Return matched advisor list
+deactivate Sys
+
+UI --> Advisee: Display matched advisor list
+
+loop Until Satisfied
+    Advisee -> UI: Browse advisor profiles, ratings and certificates
+    UI -> Sys: Request specific advisor details
+    activate Sys
+    Sys -> DB: Fetch advisor details & past reviews
+    activate DB
+    DB --> Sys: Return data
+    deactivate DB
+    Sys --> UI: Return details
+    deactivate Sys
+    
+    UI --> Advisee: View advisor details & past reviews
+    
+    Advisee -> UI: Satisfied with advisor?
+    alt Satisfied == Yes
+        UI --> Advisee: Proceed to selection (Success)
+        break
+    else Satisfied == No
+        UI --> Advisee: Return to matched advisor list
+    end
+end
+
+deactivate UI
+@enduml

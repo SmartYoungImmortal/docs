@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" id="Definitions_CF05" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.12.0">
   <bpmn:collaboration id="Collaboration_CF05">
-    <bpmn:participant id="Participant_CF05" name="CF-05: Payment Processing — Advisory Platform" processRef="Process_CF05" />
+    <bpmn:participant id="Participant_CF05" name="CF-05: Payment Processing, Advisory Platform" processRef="Process_CF05" />
   </bpmn:collaboration>
   <bpmn:process id="Process_CF05" isExecutable="false">
     <bpmn:laneSet id="LaneSet_CF05">
@@ -119,7 +119,7 @@
     <bpmn:sequenceFlow id="Flow_Failed_to_End" sourceRef="Task_PaymentFailed" targetRef="EndEvent_Failed" />
     <bpmn:sequenceFlow id="Flow_Escrow_to_Notify" sourceRef="Task_HoldEscrow" targetRef="Task_NotifyPaymentHeld" />
     <bpmn:sequenceFlow id="Flow_Session_Yes" name="Yes" sourceRef="Gateway_SessionDone" targetRef="Task_ReleasePayment" />
-    <bpmn:sequenceFlow id="Flow_Session_No" name="No — Disputed / &#10;Cancelled" sourceRef="Gateway_SessionDone" targetRef="Task_ProcessRefund" />
+    <bpmn:sequenceFlow id="Flow_Session_No" name="No, Disputed / &#10;Cancelled" sourceRef="Gateway_SessionDone" targetRef="Task_ProcessRefund" />
     <bpmn:sequenceFlow id="Flow_Refund_to_End" sourceRef="Task_ProcessRefund" targetRef="EndEvent_Refunded" />
     <bpmn:sequenceFlow id="Flow_Release_to_AdvisorPayout" sourceRef="Task_ReleasePayment" targetRef="Task_AdvisorReceivesPayout" />
     <bpmn:sequenceFlow id="Flow_AdvisorPayout_to_Invoice" sourceRef="Task_AdvisorReceivesPayout" targetRef="Task_GenerateInvoice" />

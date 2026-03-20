@@ -1,0 +1,68 @@
+@startuml
+title CF-01: User Registration & Onboarding
+
+autonumber
+actor User
+participant "Frontend UI" as UI
+participant "Backend System" as Sys
+database "Database" as DB
+
+User -> UI: Navigate to registration
+activate UI
+UI --> User: Prompt role selection (Advisee/Advisor)
+User -> UI: Select role
+activate Sys
+
+alt Role == Advisee
+    UI --> User: Show advisee form
+    User -> UI: Fill in advisee Form
+    UI -> Sys: Submit advisee data
+    Sys -> DB: Save advisee profile
+    activate DB
+    DB --> Sys: Success
+    Sys --> UI: Return success
+    UI --> User: Notify user of successful registration
+    deactivate DB
+
+else Role == Advisor
+    UI --> User: Show advisor form
+    User -> UI: Fill in advisor form
+    UI --> User: Request for credentials and certifications
+    User -> UI: Upload credentials
+    UI -> Sys: Submit advisor data and docs
+    
+    Sys -> Sys: Verify identity and credentials
+    alt Verification Passed
+        Sys -> DB: Save verified advisor profile
+        activate DB
+        DB --> Sys: Success
+        Sys --> UI: Return verification success
+        UI --> User: Notify user verification passed
+        deactivate DB
+    else Verification Failed
+        Sys --> UI: Return verification failed
+        UI --> User: Notify user verification failed
+        
+    end
+end
+
+activate Sys
+Sys --> UI: Prompt onboarding completion
+UI --> User: Show onboarding profile setup
+User -> UI: Complete onboarding profile setup
+UI -> Sys: Submit onboarding details
+
+Sys -> DB: Update and activate user account
+activate DB
+DB --> Sys: Account activated
+deactivate DB
+
+Sys -> Sys: Generate Welcome Notification
+Sys --> UI: Return success
+UI --> User: Display success dashboard
+deactivate UI
+Sys --> User: Send welcome notification (Email/Push)
+deactivate Sys
+
+
+@enduml
