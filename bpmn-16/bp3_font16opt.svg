@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- created with bpmn-js / http://bpmn.io -->
+<svg width="2410" height="910" version="1.1" viewBox="155 75 2410 910" xmlns="http://www.w3.org/2000/svg">
+ <g class="djs-group">
+  <g class="djs-element djs-shape" transform="translate(160 80)" display="block" data-element-id="Participant_CF03">
+   <g class="djs-visual">
+    <rect width="2400" height="900" rx="0" ry="0" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5px"/>
+    <path d="m30 0v900" fill="none" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5px"/>
+    <text class="djs-label" transform="rotate(-90)" x="-681.75079" y="144.17673" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="-680.11755" y="18.976732">CF-03: Screening / Trial Consultation, Advisory Platform</tspan></text>
+   </g>
+   <g fill="none">
+    <g stroke-opacity="0">
+     <rect class="djs-hit djs-hit-no-move" width="2400" height="900"/>
+     <rect class="djs-hit djs-hit-click-stroke" width="2400" height="900"/>
+     <rect class="djs-hit djs-hit-all" width="30" height="900"/>
+    </g>
+    <rect class="djs-outline" x="-5" y="-5" width="2410" height="910" rx="4"/>
+   </g>
+  </g>
+  <g class="djs-children">
+   <g class="djs-group">
+    <g class="djs-element djs-shape" transform="translate(190 80)" display="block" data-element-id="Lane_Advisor">
+     <g class="djs-visual">
+      <rect width="2370" height="300" rx="0" ry="0" fill="#fff" fill-opacity=".25" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5px"/>
+      <text class="djs-label" transform="rotate(-90)" x="-170.37321" y="51.58617" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="-170.37321" y="26.386168">Advisor</tspan></text>
+     </g>
+     <g fill="none">
+      <g stroke-opacity="0">
+       <rect class="djs-hit djs-hit-no-move" width="2370" height="300"/>
+       <rect class="djs-hit djs-hit-click-stroke" width="2370" height="300"/>
+       <rect class="djs-hit djs-hit-all" width="30" height="300"/>
+      </g>
+      <rect class="djs-outline" x="-5" y="-5" width="2380" height="310" rx="4"/>
+     </g>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(190 380)" display="block" data-element-id="Lane_Advisee">
+     <g class="djs-visual">
+      <rect width="2370" height="300" rx="0" ry="0" fill="#fff" fill-opacity=".25" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5px"/>
+      <text class="djs-label" transform="rotate(-90)" x="-188.89133" y="50.263447" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="-188.89133" y="25.063446">Advisee</tspan></text>
+     </g>
+     <g fill="none">
+      <g stroke-opacity="0">
+       <rect class="djs-hit djs-hit-no-move" width="2370" height="300"/>
+       <rect class="djs-hit djs-hit-click-stroke" width="2370" height="300"/>
+       <rect class="djs-hit djs-hit-all" width="30" height="300"/>
+      </g>
+      <rect class="djs-outline" x="-5" y="-5" width="2380" height="310" rx="4"/>
+     </g>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(190 680)" display="block" data-element-id="Lane_System">
+     <g class="djs-visual">
+      <rect width="2370" height="300" rx="0" ry="0" fill="#fff" fill-opacity=".25" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5px"/>
+      <text class="djs-label" transform="rotate(-90)" x="-186.24588" y="48.940723" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="-186.24588" y="23.740725">System</tspan></text>
+     </g>
+     <g fill="none">
+      <g stroke-opacity="0">
+       <rect class="djs-hit djs-hit-no-move" width="2370" height="300"/>
+       <rect class="djs-hit djs-hit-click-stroke" width="2370" height="300"/>
+       <rect class="djs-hit djs-hit-all" width="30" height="300"/>
+      </g>
+      <rect class="djs-outline" x="-5" y="-5" width="2380" height="310" rx="4"/>
+     </g>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(272 212)" display="block" data-element-id="StartEvent_1">
+     <g class="djs-visual">
+      <circle cx="18" cy="18" r="18" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="52.36" height="52.36" fill="none" stroke-opacity="0"/>
+     <circle class="djs-outline" cx="18" cy="18" r="23" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(262 253)" display="block" data-element-id="StartEvent_1_label">
+     <g class="djs-visual">
+      <text class="djs-label" x="-10.581779" display="inline" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" style="inline-size:112.813;white-space:pre" lineHeight="1.2" xml:space="preserve"><tspan x="-10.581779" y="14.4">Advisor </tspan><tspan x="-10.581779" y="34.399999">receives new </tspan><tspan x="-10.581779" y="54.400001">advisee interest</tspan></text>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="117.82" height="58.18" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="-5" y="-5" width="91" height="50" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(370 190)" display="block" data-element-id="Task_SetQuestions">
+     <g class="djs-visual">
+      <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+      <text class="djs-label" fill="rgb(34, 36, 42)" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="16.8889" y="35.2000">Set pre-screening</tspan><tspan x="45.7778" y="54.4000">questions</tspan></text>
+      <g stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width=".5px">
+       <path d="m15 12c0.909-0.845 1.594-2.049 1.594-3.385 0-2.554-1.805-4.622-4.357-4.622-2.552 0-4.288 2.068-4.288 4.622 0 1.348 0.974 2.562 1.896 3.405-0.529 0.187-5.669 2.097-5.794 4.756v6.718h17v-6.718c0-2.298-5.528-4.595-6.051-4.776zm-8 6v5.5m11 0v-5" fill="#fff"/>
+       <path d="m15 12m2.162 1.009c0 2.447-2.158 4.431-4.821 4.431-2.665 0-4.822-1.981-4.822-4.431" fill="#fff"/>
+       <path d="m15 12m-6.9-3.8s2.251-2.358 4.274-1.177c2.024 1.181 4.221 1.537 4.124 0.965-0.098-0.57-0.117-3.791-4.191-4.136-3.575 1e-3 -4.208 3.367-4.207 4.348z" fill="#22242a"/>
+      </g>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(370 790)" display="block" data-element-id="Task_SendQuestions">
+     <g class="djs-visual">
+      <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+      <text class="djs-label" transform="translate(6.6136 1.3227)" display="inline" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" style="inline-size:149.721;white-space:pre" lineHeight="1.2" xml:space="preserve"><tspan x="0" y="35.200001">Send screening </tspan><tspan x="0" y="55.2">questions to advisee</tspan></text>
+      <path d="m5.985 4.998v14h21v-14zl10.5 6 10.5-6" fill="#22242a" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(600 490)" display="block" data-element-id="Task_AnswerQuestions">
+     <g class="djs-visual">
+      <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+      <text class="djs-label" fill="rgb(34, 36, 42)" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="16.4778" y="35.2000">Answer screening</tspan><tspan x="45.7778" y="54.4000">questions</tspan></text>
+      <g stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width=".5px">
+       <path d="m15 12c0.909-0.845 1.594-2.049 1.594-3.385 0-2.554-1.805-4.622-4.357-4.622-2.552 0-4.288 2.068-4.288 4.622 0 1.348 0.974 2.562 1.896 3.405-0.529 0.187-5.669 2.097-5.794 4.756v6.718h17v-6.718c0-2.298-5.528-4.595-6.051-4.776zm-8 6v5.5m11 0v-5" fill="#fff"/>
+       <path d="m15 12m2.162 1.009c0 2.447-2.158 4.431-4.821 4.431-2.665 0-4.822-1.981-4.822-4.431" fill="#fff"/>
+       <path d="m15 12m-6.9-3.8s2.251-2.358 4.274-1.177c2.024 1.181 4.221 1.537 4.124 0.965-0.098-0.57-0.117-3.791-4.191-4.136-3.575 1e-3 -4.208 3.367-4.207 4.348z" fill="#22242a"/>
+      </g>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(830 790)" display="block" data-element-id="Task_NotifyAdvisor">
+     <g class="djs-visual">
+      <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+      <text class="djs-label" fill="rgb(34, 36, 42)" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="29.3333" y="35.2000">Notify advisor:</tspan><tspan x="16.9222" y="54.4000">Answers received</tspan></text>
+      <path d="m5.985 4.998v14h21v-14zl10.5 6 10.5-6" fill="#22242a" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(830 190)" display="block" data-element-id="Task_ReviewAnswers">
+     <g class="djs-visual">
+      <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+      <text class="djs-label" fill="rgb(34, 36, 42)" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="24.0000" y="35.2000">Review advisee</tspan><tspan x="50.2222" y="54.4000">answers</tspan></text>
+      <g stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width=".5px">
+       <path d="m15 12c0.909-0.845 1.594-2.049 1.594-3.385 0-2.554-1.805-4.622-4.357-4.622-2.552 0-4.288 2.068-4.288 4.622 0 1.348 0.974 2.562 1.896 3.405-0.529 0.187-5.669 2.097-5.794 4.756v6.718h17v-6.718c0-2.298-5.528-4.595-6.051-4.776zm-8 6v5.5m11 0v-5" fill="#fff"/>
+       <path d="m15 12m2.162 1.009c0 2.447-2.158 4.431-4.821 4.431-2.665 0-4.822-1.981-4.822-4.431" fill="#fff"/>
+       <path d="m15 12m-6.9-3.8s2.251-2.358 4.274-1.177c2.024 1.181 4.221 1.537 4.124 0.965-0.098-0.57-0.117-3.791-4.191-4.136-3.575 1e-3 -4.208 3.367-4.207 4.348z" fill="#22242a"/>
+      </g>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(1065 205)" display="block" data-element-id="Gateway_AdvisorAccept">
+     <g class="djs-visual" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="25 0 50 25 25 50 0 25" fill="#fff" fill-opacity=".95" stroke-width="2px"/>
+      <path d="m16 15 7.4286 9.7143-7.4286 9.7143h3.4286l5.7143-7.4642 5.7143 7.4642h3.4286l-7.4286-9.7143 7.4286-9.7143h-3.4286l-5.7143 7.4642-5.7143-7.4642h-3.4286z" fill="#22242a" stroke-width="1px"/>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="72.73" height="72.73" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="2" y="2" width="46" height="46" rx="4" fill="none" style="transform-box:fill-box;transform-origin:center center 0px;transform:rotate(45deg)"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(1063 166)" display="block" data-element-id="Gateway_AdvisorAccept_label">
+     <g class="djs-visual">
+      <text class="djs-label" fill="rgb(34, 36, 42)" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="0.0000" y="14.4000">Accept for</tspan><tspan x="0.0000" y="33.6000">trial session?</tspan></text>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="94.55" height="39.27" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="-5" y="-5" width="75" height="37" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(1040 790)" display="block" data-element-id="Task_DeclineNotify">
+     <g class="djs-visual">
+      <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+      <text class="djs-label" fill="rgb(34, 36, 42)" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="27.5556" y="35.2000">Notify advisee:</tspan><tspan x="18.2222" y="54.4000">Request declined</tspan></text>
+      <path d="m5.985 4.998v14h21v-14zl10.5 6 10.5-6" fill="#22242a" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(1480 790)" display="block" data-element-id="Task_StartTrialChat">
+     <g class="djs-visual">
+      <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+      <text class="djs-label" fill="rgb(34, 36, 42)" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="30.6667" y="35.2000">Start trial chat</tspan><tspan x="4.4444" y="54.4000">(time-limited session)</tspan></text>
+      <g fill="#fff">
+       <circle transform="translate(6 6)" cx="5" cy="5" r="5"/>
+       <path d="m12 18v-1.7134c0.35233-0.0705 0.70393-0.17838 1.0476-0.32133 0.34442-0.14465 0.66582-0.32133 0.96638-0.52145l1.1943 1.18 1.5675-1.5769-1.195-1.1801c0.40338-0.61394 0.68308-1.2991 0.82545-2.0182l1.6221-0.01v-2.2196l-1.6365 0.01c-0.07333-0.35153-0.17832-0.70024-0.32356-1.0437-0.14524-0.34406-0.32141-0.6644-0.52274-0.96217l1.131-1.1363-1.5833-1.5629-1.1296 1.1359c-0.61405-0.40108-1.3029-0.68093-2.0226-0.82247l0.0093-1.6185h-2.2412l0.0042 1.6312c-0.35376 0.0736-0.70537 0.17977-1.0498 0.32371-0.34442 0.14437-0.6651 0.32092-0.9635 0.52046l-1.1699-1.1582-1.5668 1.5792 1.1684 1.1567c-0.40266 0.61283-0.68308 1.298-0.82473 2.0171l-1.6588 3e-3v2.2217l1.6725-6e-3c0.073327 0.35077 0.17976 0.70243 0.32429 1.0447 0.14524 0.34448 0.32141 0.6644 0.52273 0.96066l-1.1993 1.1972 1.584 1.5601 1.1965-1.1935c0.61405 0.40346 1.3029 0.68232 2.0234 0.82331l7.19e-4 1.6989h2.2268zm0.22146-3.9957c-1.7889 0.7502-3.8576-0.0928-4.6097-1.8744-0.75211-1.7832 0.090598-3.8463 1.8803-4.596 1.7882-0.74936 3.8569 0.0929 4.609 1.8744 0.75211 1.7816-0.0906 3.8461-1.8795 4.596z" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+       <circle transform="translate(11 10)" cx="5" cy="5" r="5"/>
+       <path d="m17 22v-1.7134c0.35233-0.0705 0.70393-0.17838 1.0476-0.32133 0.34442-0.14465 0.66582-0.32133 0.96638-0.52145l1.1943 1.18 1.5675-1.5769-1.195-1.1801c0.40338-0.61394 0.68308-1.2991 0.82545-2.0182l1.6221-0.01v-2.2196l-1.6365 0.01c-0.07333-0.35153-0.17832-0.70024-0.32356-1.0437-0.14524-0.34406-0.32141-0.6644-0.52274-0.96217l1.131-1.1363-1.5833-1.5629-1.1296 1.1359c-0.61405-0.40108-1.3029-0.68093-2.0226-0.82247l0.0093-1.6185h-2.2412l0.0042 1.6312c-0.35376 0.0736-0.70537 0.17977-1.0498 0.32371-0.34442 0.14437-0.6651 0.32092-0.9635 0.52046l-1.1699-1.1582-1.5668 1.5792 1.1684 1.1567c-0.40266 0.61283-0.68308 1.298-0.82473 2.0171l-1.6588 3e-3v2.2217l1.6725-6e-3c0.073327 0.35077 0.17976 0.70243 0.32429 1.0447 0.14524 0.34448 0.32141 0.6644 0.52273 0.96066l-1.1993 1.1972 1.584 1.5601 1.1965-1.1935c0.61405 0.40346 1.3029 0.68232 2.0234 0.82331l7.19e-4 1.6989h2.2268zm0.22146-3.9957c-1.7889 0.7502-3.8576-0.0928-4.6097-1.8744-0.75211-1.7832 0.090598-3.8463 1.8803-4.596 1.7882-0.74936 3.8569 0.0929 4.609 1.8744 0.75211 1.7816-0.0906 3.8461-1.8795 4.596z" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+      </g>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(1710 790)" display="block" data-element-id="Task_EndTrial">
+     <g class="djs-visual">
+      <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+      <text class="djs-label" fill="rgb(34, 36, 42)" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="21.3333" y="35.2000">End trial session</tspan><tspan x="15.1111" y="54.4000">&amp; collect feedback</tspan></text>
+      <g fill="#fff">
+       <circle transform="translate(6 6)" cx="5" cy="5" r="5"/>
+       <path d="m12 18v-1.7134c0.35233-0.0705 0.70393-0.17838 1.0476-0.32133 0.34442-0.14465 0.66582-0.32133 0.96638-0.52145l1.1943 1.18 1.5675-1.5769-1.195-1.1801c0.40338-0.61394 0.68308-1.2991 0.82545-2.0182l1.6221-0.01v-2.2196l-1.6365 0.01c-0.07333-0.35153-0.17832-0.70024-0.32356-1.0437-0.14524-0.34406-0.32141-0.6644-0.52274-0.96217l1.131-1.1363-1.5833-1.5629-1.1296 1.1359c-0.61405-0.40108-1.3029-0.68093-2.0226-0.82247l0.0093-1.6185h-2.2412l0.0042 1.6312c-0.35376 0.0736-0.70537 0.17977-1.0498 0.32371-0.34442 0.14437-0.6651 0.32092-0.9635 0.52046l-1.1699-1.1582-1.5668 1.5792 1.1684 1.1567c-0.40266 0.61283-0.68308 1.298-0.82473 2.0171l-1.6588 3e-3v2.2217l1.6725-6e-3c0.073327 0.35077 0.17976 0.70243 0.32429 1.0447 0.14524 0.34448 0.32141 0.6644 0.52273 0.96066l-1.1993 1.1972 1.584 1.5601 1.1965-1.1935c0.61405 0.40346 1.3029 0.68232 2.0234 0.82331l7.19e-4 1.6989h2.2268zm0.22146-3.9957c-1.7889 0.7502-3.8576-0.0928-4.6097-1.8744-0.75211-1.7832 0.090598-3.8463 1.8803-4.596 1.7882-0.74936 3.8569 0.0929 4.609 1.8744 0.75211 1.7816-0.0906 3.8461-1.8795 4.596z" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+       <circle transform="translate(11 10)" cx="5" cy="5" r="5"/>
+       <path d="m17 22v-1.7134c0.35233-0.0705 0.70393-0.17838 1.0476-0.32133 0.34442-0.14465 0.66582-0.32133 0.96638-0.52145l1.1943 1.18 1.5675-1.5769-1.195-1.1801c0.40338-0.61394 0.68308-1.2991 0.82545-2.0182l1.6221-0.01v-2.2196l-1.6365 0.01c-0.07333-0.35153-0.17832-0.70024-0.32356-1.0437-0.14524-0.34406-0.32141-0.6644-0.52274-0.96217l1.131-1.1363-1.5833-1.5629-1.1296 1.1359c-0.61405-0.40108-1.3029-0.68093-2.0226-0.82247l0.0093-1.6185h-2.2412l0.0042 1.6312c-0.35376 0.0736-0.70537 0.17977-1.0498 0.32371-0.34442 0.14437-0.6651 0.32092-0.9635 0.52046l-1.1699-1.1582-1.5668 1.5792 1.1684 1.1567c-0.40266 0.61283-0.68308 1.298-0.82473 2.0171l-1.6588 3e-3v2.2217l1.6725-6e-3c0.073327 0.35077 0.17976 0.70243 0.32429 1.0447 0.14524 0.34448 0.32141 0.6644 0.52273 0.96066l-1.1993 1.1972 1.584 1.5601 1.1965-1.1935c0.61405 0.40346 1.3029 0.68232 2.0234 0.82331l7.19e-4 1.6989h2.2268zm0.22146-3.9957c-1.7889 0.7502-3.8576-0.0928-4.6097-1.8744-0.75211-1.7832 0.090598-3.8463 1.8803-4.596 1.7882-0.74936 3.8569 0.0929 4.609 1.8744 0.75211 1.7816-0.0906 3.8461-1.8795 4.596z" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+      </g>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(2102 432)" display="block" data-element-id="EndEvent_SearchAnother">
+     <g class="djs-visual">
+      <circle cx="18" cy="18" r="18" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="4px"/>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="52.36" height="52.36" fill="none" stroke-opacity="0"/>
+     <circle class="djs-outline" cx="18" cy="18" r="24" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(2094 473)" display="block" data-element-id="EndEvent_SearchAnother_label">
+     <g class="djs-visual">
+      <text class="djs-label" fill="rgb(34, 36, 42)" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="0.7424" y="14.4000">Search for</tspan><tspan x="0.0000" y="33.6000">another advisor</tspan></text>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="112" height="39.27" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="-5" y="-5" width="87" height="37" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(2090 790)" display="block" data-element-id="Task_ProceedBooking">
+     <g class="djs-visual">
+      <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+      <text class="djs-label" fill="rgb(34, 36, 42)" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="41.3333" y="35.2000">Proceed to</tspan><tspan x="5.7778" y="54.4000">appointment booking</tspan></text>
+      <g fill="#fff">
+       <circle transform="translate(6 6)" cx="5" cy="5" r="5"/>
+       <path d="m12 18v-1.7134c0.35233-0.0705 0.70393-0.17838 1.0476-0.32133 0.34442-0.14465 0.66582-0.32133 0.96638-0.52145l1.1943 1.18 1.5675-1.5769-1.195-1.1801c0.40338-0.61394 0.68308-1.2991 0.82545-2.0182l1.6221-0.01v-2.2196l-1.6365 0.01c-0.07333-0.35153-0.17832-0.70024-0.32356-1.0437-0.14524-0.34406-0.32141-0.6644-0.52274-0.96217l1.131-1.1363-1.5833-1.5629-1.1296 1.1359c-0.61405-0.40108-1.3029-0.68093-2.0226-0.82247l0.0093-1.6185h-2.2412l0.0042 1.6312c-0.35376 0.0736-0.70537 0.17977-1.0498 0.32371-0.34442 0.14437-0.6651 0.32092-0.9635 0.52046l-1.1699-1.1582-1.5668 1.5792 1.1684 1.1567c-0.40266 0.61283-0.68308 1.298-0.82473 2.0171l-1.6588 3e-3v2.2217l1.6725-6e-3c0.073327 0.35077 0.17976 0.70243 0.32429 1.0447 0.14524 0.34448 0.32141 0.6644 0.52273 0.96066l-1.1993 1.1972 1.584 1.5601 1.1965-1.1935c0.61405 0.40346 1.3029 0.68232 2.0234 0.82331l7.19e-4 1.6989h2.2268zm0.22146-3.9957c-1.7889 0.7502-3.8576-0.0928-4.6097-1.8744-0.75211-1.7832 0.090598-3.8463 1.8803-4.596 1.7882-0.74936 3.8569 0.0929 4.609 1.8744 0.75211 1.7816-0.0906 3.8461-1.8795 4.596z" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+       <circle transform="translate(11 10)" cx="5" cy="5" r="5"/>
+       <path d="m17 22v-1.7134c0.35233-0.0705 0.70393-0.17838 1.0476-0.32133 0.34442-0.14465 0.66582-0.32133 0.96638-0.52145l1.1943 1.18 1.5675-1.5769-1.195-1.1801c0.40338-0.61394 0.68308-1.2991 0.82545-2.0182l1.6221-0.01v-2.2196l-1.6365 0.01c-0.07333-0.35153-0.17832-0.70024-0.32356-1.0437-0.14524-0.34406-0.32141-0.6644-0.52274-0.96217l1.131-1.1363-1.5833-1.5629-1.1296 1.1359c-0.61405-0.40108-1.3029-0.68093-2.0226-0.82247l0.0093-1.6185h-2.2412l0.0042 1.6312c-0.35376 0.0736-0.70537 0.17977-1.0498 0.32371-0.34442 0.14437-0.6651 0.32092-0.9635 0.52046l-1.1699-1.1582-1.5668 1.5792 1.1684 1.1567c-0.40266 0.61283-0.68308 1.298-0.82473 2.0171l-1.6588 3e-3v2.2217l1.6725-6e-3c0.073327 0.35077 0.17976 0.70243 0.32429 1.0447 0.14524 0.34448 0.32141 0.6644 0.52273 0.96066l-1.1993 1.1972 1.584 1.5601 1.1965-1.1935c0.61405 0.40346 1.3029 0.68232 2.0234 0.82331l7.19e-4 1.6989h2.2268zm0.22146-3.9957c-1.7889 0.7502-3.8576-0.0928-4.6097-1.8744-0.75211-1.7832 0.090598-3.8463 1.8803-4.596 1.7882-0.74936 3.8569 0.0929 4.609 1.8744 0.75211 1.7816-0.0906 3.8461-1.8795 4.596z" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+      </g>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(2322 812)" display="block" data-element-id="EndEvent_Proceed">
+     <g class="djs-visual">
+      <circle cx="18" cy="18" r="18" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="4px"/>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="52.36" height="52.36" fill="none" stroke-opacity="0"/>
+     <circle class="djs-outline" cx="18" cy="18" r="24" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(2317 853)" display="block" data-element-id="EndEvent_Proceed_label">
+     <g class="djs-visual">
+      <text class="djs-label" fill="rgb(34, 36, 42)" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="0.0000" y="14.4000">Ready to book</tspan><tspan x="0.0000" y="33.6000">appointment</tspan></text>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="103.27" height="39.27" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="-5" y="-5" width="81" height="37" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(1392 942)" display="block" data-element-id="EndEvent_Declined">
+     <g class="djs-visual">
+      <circle cx="18" cy="18" r="18" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="4px"/>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="52.36" height="52.36" fill="none" stroke-opacity="0"/>
+     <circle class="djs-outline" cx="18" cy="18" r="24" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(1305 926)" display="block" data-element-id="EndEvent_Declined_label">
+     <g class="djs-visual">
+      <text class="djs-label" x="-5.2908893" y="-11.904501" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="-5.2908893" y="2.4954991">Screening</tspan><tspan x="-5.2908893" y="21.695498">declined</tspan></text>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="72.73" height="39.27" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="-5" y="-5" width="60" height="37" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(1290 785)" display="block" data-element-id="Task_InitiateTrial">
+     <g class="djs-visual">
+      <rect width="160" height="80" rx="10" ry="10" fill="#fff" fill-opacity=".95" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+      <text class="djs-label" fill="rgb(34, 36, 42)" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="41.3333" y="35.2000">Initiate trial</tspan><tspan x="35.5556" y="54.4000">chat session</tspan></text>
+      <g fill="#fff">
+       <circle transform="translate(6 6)" cx="5" cy="5" r="5"/>
+       <path d="m12 18v-1.7134c0.35233-0.0705 0.70393-0.17838 1.0476-0.32133 0.34442-0.14465 0.66582-0.32133 0.96638-0.52145l1.1943 1.18 1.5675-1.5769-1.195-1.1801c0.40338-0.61394 0.68308-1.2991 0.82545-2.0182l1.6221-0.01v-2.2196l-1.6365 0.01c-0.07333-0.35153-0.17832-0.70024-0.32356-1.0437-0.14524-0.34406-0.32141-0.6644-0.52274-0.96217l1.131-1.1363-1.5833-1.5629-1.1296 1.1359c-0.61405-0.40108-1.3029-0.68093-2.0226-0.82247l0.0093-1.6185h-2.2412l0.0042 1.6312c-0.35376 0.0736-0.70537 0.17977-1.0498 0.32371-0.34442 0.14437-0.6651 0.32092-0.9635 0.52046l-1.1699-1.1582-1.5668 1.5792 1.1684 1.1567c-0.40266 0.61283-0.68308 1.298-0.82473 2.0171l-1.6588 3e-3v2.2217l1.6725-6e-3c0.073327 0.35077 0.17976 0.70243 0.32429 1.0447 0.14524 0.34448 0.32141 0.6644 0.52273 0.96066l-1.1993 1.1972 1.584 1.5601 1.1965-1.1935c0.61405 0.40346 1.3029 0.68232 2.0234 0.82331l7.19e-4 1.6989h2.2268zm0.22146-3.9957c-1.7889 0.7502-3.8576-0.0928-4.6097-1.8744-0.75211-1.7832 0.090598-3.8463 1.8803-4.596 1.7882-0.74936 3.8569 0.0929 4.609 1.8744 0.75211 1.7816-0.0906 3.8461-1.8795 4.596z" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+       <circle transform="translate(11 10)" cx="5" cy="5" r="5"/>
+       <path d="m17 22v-1.7134c0.35233-0.0705 0.70393-0.17838 1.0476-0.32133 0.34442-0.14465 0.66582-0.32133 0.96638-0.52145l1.1943 1.18 1.5675-1.5769-1.195-1.1801c0.40338-0.61394 0.68308-1.2991 0.82545-2.0182l1.6221-0.01v-2.2196l-1.6365 0.01c-0.07333-0.35153-0.17832-0.70024-0.32356-1.0437-0.14524-0.34406-0.32141-0.6644-0.52274-0.96217l1.131-1.1363-1.5833-1.5629-1.1296 1.1359c-0.61405-0.40108-1.3029-0.68093-2.0226-0.82247l0.0093-1.6185h-2.2412l0.0042 1.6312c-0.35376 0.0736-0.70537 0.17977-1.0498 0.32371-0.34442 0.14437-0.6651 0.32092-0.9635 0.52046l-1.1699-1.1582-1.5668 1.5792 1.1684 1.1567c-0.40266 0.61283-0.68308 1.298-0.82473 2.0171l-1.6588 3e-3v2.2217l1.6725-6e-3c0.073327 0.35077 0.17976 0.70243 0.32429 1.0447 0.14524 0.34448 0.32141 0.6644 0.52273 0.96066l-1.1993 1.1972 1.584 1.5601 1.1965-1.1935c0.61405 0.40346 1.3029 0.68232 2.0234 0.82331l7.19e-4 1.6989h2.2268zm0.22146-3.9957c-1.7889 0.7502-3.8576-0.0928-4.6097-1.8744-0.75211-1.7832 0.090598-3.8463 1.8803-4.596 1.7882-0.74936 3.8569 0.0929 4.609 1.8744 0.75211 1.7816-0.0906 3.8461-1.8795 4.596z" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+      </g>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="160" height="80" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="-5" y="-5" width="170" height="90" rx="14" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(1945 805)" display="block" data-element-id="Gateway_AdviseeDecide">
+     <g class="djs-visual" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="25 0 50 25 25 50 0 25" fill="#fff" fill-opacity=".95" stroke-width="2px"/>
+      <path d="m16 15 7.4286 9.7143-7.4286 9.7143h3.4286l5.7143-7.4642 5.7143 7.4642h3.4286l-7.4286-9.7143 7.4286-9.7143h-3.4286l-5.7143 7.4642-5.7143-7.4642h-3.4286z" fill="#22242a" stroke-width="1px"/>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="72.73" height="72.73" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="2" y="2" width="46" height="46" rx="4" fill="none" style="transform-box:fill-box;transform-origin:center center 0px;transform:rotate(45deg)"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(1943 865)" display="block" data-element-id="Gateway_AdviseeDecide_label">
+     <g class="djs-visual">
+      <text class="djs-label" fill="rgb(34, 36, 42)" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="0.0000" y="14.4000">Proceed to</tspan><tspan x="0.0000" y="33.6000">booking?</tspan></text>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="78.55" height="39.27" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="-5" y="-5" width="64" height="37" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-connection" display="block" data-element-id="Flow_Start_to_Set">
+     <g class="djs-visual">
+      <defs>
+       <marker id="marker-aay3p3j51ov0p784oivmszeao" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+        <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+       </marker>
+      </defs>
+      <path d="m308 230h62" fill="none" marker-end="url('#marker-aay3p3j51ov0p784oivmszeao')" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+     </g>
+     <path class="djs-hit djs-hit-stroke" d="m308 230h62" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="303" y="225" width="72" height="10" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-connection" display="block" data-element-id="Flow_Set_to_Send">
+     <g class="djs-visual">
+      <defs>
+       <marker id="marker-8ofkps0ptykpt5gujqs63ak2h" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+        <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+       </marker>
+      </defs>
+      <path d="m450 270v520" fill="none" marker-end="url('#marker-8ofkps0ptykpt5gujqs63ak2h')" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+     </g>
+     <path class="djs-hit djs-hit-stroke" d="m450 270v520" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="445" y="265" width="10" height="530" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-connection" display="block" data-element-id="Flow_Send_to_Answer">
+     <g class="djs-visual">
+      <defs>
+       <marker id="marker-bcopyx4img5ipej8o9epgg5a1" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+        <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+       </marker>
+      </defs>
+      <path d="m530 830h25c2.5 0 6.7678-1.7678 8.5355-3.5355l-2.0711 2.0711c1.7678-1.7678 3.5355-6.0355 3.5355-8.5355v-280c0-2.5 1.7678-6.7678 3.5355-8.5355l-2.0711 2.0711c1.7678-1.7678 6.0355-3.5355 8.5355-3.5355h25" fill="none" marker-end="url('#marker-bcopyx4img5ipej8o9epgg5a1')" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+     </g>
+     <path class="djs-hit djs-hit-stroke" d="m530 830h30l5-5v-290l5-5h30" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="525" y="525" width="80" height="310" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-connection" display="block" data-element-id="Flow_Answer_to_Notify">
+     <g class="djs-visual">
+      <defs>
+       <marker id="marker-1y457wo41nisveg2ga60ivz9a" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+        <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+       </marker>
+      </defs>
+      <path d="m760 530h25c2.5 0 6.7678 1.7678 8.5355 3.5355l-2.0711-2.0711c1.7678 1.7678 3.5355 6.0355 3.5355 8.5355v280c0 2.5 1.7678 6.7678 3.5355 8.5355l-2.0711-2.0711c1.7678 1.7678 6.0355 3.5355 8.5355 3.5355h25" fill="none" marker-end="url('#marker-1y457wo41nisveg2ga60ivz9a')" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+     </g>
+     <path class="djs-hit djs-hit-stroke" d="m760 530h30l5 5v290l5 5h30" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="755" y="525" width="80" height="310" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-connection" display="block" data-element-id="Flow_Notify_to_Review">
+     <g class="djs-visual">
+      <defs>
+       <marker id="marker-423on7zp153ieqweaj3qvd8dc" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+        <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+       </marker>
+      </defs>
+      <path d="m910 790v-520" fill="none" marker-end="url('#marker-423on7zp153ieqweaj3qvd8dc')" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+     </g>
+     <path class="djs-hit djs-hit-stroke" d="m910 790v-520" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="905" y="265" width="10" height="530" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-connection" display="block" data-element-id="Flow_Review_to_GW">
+     <g class="djs-visual">
+      <defs>
+       <marker id="marker-btn0wtc1eb8lbowke3i3vhet2" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+        <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+       </marker>
+      </defs>
+      <path d="m990 230h75" fill="none" marker-end="url('#marker-btn0wtc1eb8lbowke3i3vhet2')" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+     </g>
+     <path class="djs-hit djs-hit-stroke" d="m990 230h75" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="985" y="225" width="85" height="10" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-connection" display="block" data-element-id="Flow_Accept_Yes">
+     <g class="djs-visual">
+      <defs>
+       <marker id="marker-95md2928c521wx102tvy3o76f" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+        <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+       </marker>
+      </defs>
+      <path d="m1115 230h255c2.5 0 4.9775 2.4999 4.955 4.9998l-4.955 550" fill="none" marker-end="url('#marker-95md2928c521wx102tvy3o76f')" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+     </g>
+     <path class="djs-hit djs-hit-stroke" d="m1115 230h260l-5 555" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="1110" y="225" width="270" height="565" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(1146 203)" display="block" data-element-id="Flow_Accept_Yes_label">
+     <g class="djs-visual">
+      <text class="djs-label" fill="rgb(34, 36, 42)" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="0.0000" y="14.4000">Yes</tspan></text>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="26.18" height="20.36" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="-5" y="-5" width="28" height="24" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-connection" display="block" data-element-id="Flow_Accept_No">
+     <g class="djs-visual">
+      <defs>
+       <marker id="marker-9lqwkdamy2m17p6me292yht2s" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+        <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+       </marker>
+      </defs>
+      <path d="m1090 255v535" fill="none" marker-end="url('#marker-9lqwkdamy2m17p6me292yht2s')" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+     </g>
+     <path class="djs-hit djs-hit-stroke" d="m1090 255v535" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="1085" y="250" width="10" height="545" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(1108 770)" display="block" data-element-id="Flow_Accept_No_label">
+     <g class="djs-visual">
+      <text class="djs-label" fill="rgb(34, 36, 42)" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="0.0000" y="14.4000">No</tspan></text>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="21.82" height="20.36" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="-5" y="-5" width="25" height="24" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-connection" display="block" data-element-id="Flow_Decline_to_End">
+     <g class="djs-visual">
+      <defs>
+       <marker id="marker-30p2af55bxnxfi0rdup62btjx" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+        <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+       </marker>
+      </defs>
+      <path d="m1200 830h36c2.5 0 5 2.5 5 5v120c0 2.5 2.5 5 5 5h146" fill="none" marker-end="url('#marker-30p2af55bxnxfi0rdup62btjx')" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+     </g>
+     <path class="djs-hit djs-hit-stroke" d="m1200 830h41v130h151" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="1195" y="825" width="202" height="140" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-connection" display="block" data-element-id="Flow_Initiate_to_Chat">
+     <g class="djs-visual">
+      <defs>
+       <marker id="marker-6dsxyuls7f12owh26ufnrqq9k" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+        <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+       </marker>
+      </defs>
+      <path d="m1450 825h10c2.5 0 5 2.5 5 5v-5c0 2.5 2.5 5 5 5h10" fill="none" marker-end="url('#marker-6dsxyuls7f12owh26ufnrqq9k')" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+     </g>
+     <path class="djs-hit djs-hit-stroke" d="m1450 825h15v5h15" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="1445" y="820" width="40" height="15" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-connection" display="block" data-element-id="Flow_Chat_to_End">
+     <g class="djs-visual">
+      <defs>
+       <marker id="marker-cvrrrd809842k2ozu82xeo2ji" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+        <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+       </marker>
+      </defs>
+      <path d="m1640 830h70" fill="none" marker-end="url('#marker-cvrrrd809842k2ozu82xeo2ji')" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+     </g>
+     <path class="djs-hit djs-hit-stroke" d="m1640 830h70" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="1635" y="825" width="80" height="10" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-connection" display="block" data-element-id="Flow_EndTrial_to_Decide">
+     <g class="djs-visual">
+      <defs>
+       <marker id="marker-cs9mdoi2evmu5uzfw1ff2yima" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+        <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+       </marker>
+      </defs>
+      <path d="m1870 830h75" fill="none" marker-end="url('#marker-cs9mdoi2evmu5uzfw1ff2yima')" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+     </g>
+     <path class="djs-hit djs-hit-stroke" d="m1870 830h75" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="1865" y="825" width="85" height="10" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-connection" display="block" data-element-id="Flow_Decide_Yes">
+     <g class="djs-visual">
+      <defs>
+       <marker id="marker-648hn3wtdcr486t3ac0c0ssh1" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+        <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+       </marker>
+      </defs>
+      <path d="m1995 830h95" fill="none" marker-end="url('#marker-648hn3wtdcr486t3ac0c0ssh1')" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+     </g>
+     <path class="djs-hit djs-hit-stroke" d="m1995 830h95" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="1990" y="825" width="105" height="10" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(2007 803)" display="block" data-element-id="Flow_Decide_Yes_label">
+     <g class="djs-visual">
+      <text class="djs-label" fill="rgb(34, 36, 42)" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="0.0000" y="14.4000">Yes, Proceed</tspan></text>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="96" height="20.36" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="-5" y="-5" width="76" height="24" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-connection" display="block" data-element-id="Flow_Decide_No">
+     <g class="djs-visual">
+      <defs>
+       <marker id="marker-6kj5ovnppp85w9hwnx3wkneu5" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+        <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+       </marker>
+      </defs>
+      <path d="m1970 805v-345c0-2.5 1.7678-6.7678 3.5355-8.5355l-2.0711 2.0711c1.7678-1.7678 6.0355-3.5355 8.5355-3.5355h122" fill="none" marker-end="url('#marker-6kj5ovnppp85w9hwnx3wkneu5')" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+     </g>
+     <path class="djs-hit djs-hit-stroke" d="m1970 805v-350l5-5h127" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="1965" y="445" width="142" height="365" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-shape" transform="translate(2009.4 408.06)" display="block" data-element-id="Flow_Decide_No_label">
+     <g class="djs-visual">
+      <text class="djs-label" fill="#22242a" font-family="Arial, sans-serif" font-size="16px" lineHeight="1.2"><tspan x="0" y="14.4">No, Search</tspan><tspan x="0" y="33.599998">another</tspan></text>
+     </g>
+     <rect class="djs-hit djs-hit-all" width="81.45" height="39.27" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="-5" y="-5" width="66" height="37" rx="4" fill="none"/>
+    </g>
+    <g class="djs-element djs-connection" display="block" data-element-id="Flow_Proceed_to_End">
+     <g class="djs-visual">
+      <defs>
+       <marker id="marker-2boy3b5vonvogjk0elwc5rbp7" markerHeight="10" markerWidth="10" orient="auto" refX="11" refY="10" viewBox="0 0 20 20">
+        <path d="m1 5 10 5-10 5z" fill="#22242a" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1px"/>
+       </marker>
+      </defs>
+      <path d="m2250 830h72" fill="none" marker-end="url('#marker-2boy3b5vonvogjk0elwc5rbp7')" stroke="#22242a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px" data-corner-radius="5"/>
+     </g>
+     <path class="djs-hit djs-hit-stroke" d="m2250 830h72" fill="none" stroke-opacity="0"/>
+     <rect class="djs-outline" x="2245" y="825" width="82" height="10" rx="4" fill="none"/>
+    </g>
+   </g>
+  </g>
+ </g>
+</svg>
